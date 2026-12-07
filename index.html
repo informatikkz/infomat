@@ -2,32 +2,32 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Инфомат интерактив</title>
 <meta name="claude:search" content="Интерактивті оқу сайты 5-7 сынып оқушыларына: математика және информатика. Жай бөлшектер, координаталық жазықтық, алгоритм және екілік код тақырыптары анимациялар, 3D карточкалар және ойын тапсырмалары арқылы түсіндіріледі. Тапсырмадан кейін оқушы нәтижесін және қателерін бірден көреді.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
 <style>
 /* VOICE  occasion: bright, playful but clean, for 10-13 year olds on a laptop
    IDEA   a toy lab: two glowing 3D "worlds" (math coral, informatics blue) on a white desk
    PICTURE home: two tilting 3D cards with CSS-3D scenes; lessons: a large live figure beside short text
    COLOUR white ground, ink #14162b, coral #ff5b3a, electric blue #3557ff, sun #ffc533
-   TYPE   Unbounded (display) + Rubik (text), both with Kazakh Cyrillic
+   TYPE   Montserrat only (full Kazakh Cyrillic), dark ground in every mode
    LAYOUT laptop: header, title row, two cards side by side; lesson: text left 40%, figure right 60%; phone: stacked */
-:root{color-scheme:light;--bg:light-dark(#ffffff,#0e1124);--ink:light-dark(#14162b,#eef0ff);--mute:light-dark(#5b5f7d,#a8acd0);--soft:light-dark(#f4f6ff,#171b36);--line:light-dark(#e2e5f4,#2a2f57);--card:light-dark(#ffffff,#141831);--math:#ff5b3a;--mathS:light-dark(#fff1ec,#33190f);--info:#3557ff;--infoS:light-dark(#eef1ff,#18204d);--sun:#ffc533;--ok:#13a764;--okS:light-dark(#e6f8ef,#0f2c20);--bad:#e8344d;--badS:light-dark(#fdecef,#341219);--c:var(--info);--cS:var(--infoS)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:light}
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#0e1124);--ink:light-dark(#14162b,#eef0ff);--mute:light-dark(#5b5f7d,#a8acd0);--soft:light-dark(#f4f6ff,#171b36);--line:light-dark(#e2e5f4,#2a2f57);--card:light-dark(#ffffff,#141831);--math:#ff5b3a;--mathS:light-dark(#fff1ec,#33190f);--info:#3557ff;--infoS:light-dark(#eef1ff,#18204d);--sun:#ffc533;--ok:#13a764;--okS:light-dark(#e6f8ef,#0f2c20);--bad:#e8344d;--badS:light-dark(#fdecef,#341219);--c:var(--info);--cS:var(--infoS)}
+:root[data-theme=light]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,Rubik,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:800 18px Unbounded,sans-serif;text-decoration:none;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px Montserrat,sans-serif;text-decoration:none;color:var(--ink)}
 .logo b{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--math) 50%,var(--info) 50%);display:grid;place-items:center;color:#fff;font-size:15px}
 nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 nav a{padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
@@ -49,7 +49,7 @@ nav a.on{background:var(--ink);color:var(--bg)}
 .stage{perspective:900px;position:relative;flex:1;min-height:250px;transform-style:preserve-3d}
 .plane{position:absolute;left:50%;top:52%;width:300px;height:300px;margin:-150px 0 0 -150px;transform:rotateX(60deg) rotateZ(-35deg);transform-style:preserve-3d;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:30px 30px;border-radius:16px;background-color:rgba(255,255,255,.08)}
 .cube{--s:60px;position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d}
-.cube i{position:absolute;inset:0;display:grid;place-items:center;font:800 22px Unbounded,sans-serif;font-style:normal;border-radius:6px}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font:800 22px Montserrat,sans-serif;font-style:normal;border-radius:6px}
 .cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
 .cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
 .cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
@@ -77,13 +77,13 @@ body.l #learn{display:block}
 .tab small{display:block;color:var(--mute);font-size:13px}
 .tab.on{border-color:var(--c);box-shadow:0 4px 0 var(--c)}
 .tab em{font-style:normal;color:var(--ok);font-size:13px;font-weight:600}
-.subj{font:700 15px Unbounded,sans-serif;color:var(--c);margin-right:6px}
+.subj{font:700 15px Montserrat,sans-serif;color:var(--c);margin-right:6px}
 .lesson{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);padding:clamp(20px,3vw,36px) 0 48px;align-items:start}
 .txt h2{font-size:clamp(24px,2.6vw,34px);margin:6px 0 12px}
 .txt .k{font-weight:600;color:var(--c);font-size:14px}
 .txt p{margin:0 0 12px;font-size:17px}
 .life{background:var(--sun);color:#2b2200;border-radius:16px;padding:14px 16px;margin:16px 0;font-size:16px}
-.life b{display:block;font-family:Unbounded,sans-serif;font-size:13px;margin-bottom:4px}
+.life b{display:block;font-family:Montserrat,sans-serif;font-size:13px;margin-bottom:4px}
 .dots{display:flex;gap:6px;margin:18px 0}
 .dots i{height:8px;flex:1;max-width:46px;border-radius:9px;background:var(--line)}
 .dots i.on{background:var(--c)}
@@ -97,8 +97,8 @@ body.l #learn{display:block}
 .fig .cap{color:var(--mute);font-size:14px;text-align:center}
 .ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 .pm{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--soft);font-size:22px;font-weight:700}
-.big{font:800 clamp(34px,4vw,56px) Unbounded,sans-serif;color:var(--c)}
-.frac{display:inline-grid;text-align:center;font:800 40px/1 Unbounded,sans-serif;color:var(--c)}
+.big{font:800 clamp(34px,4vw,56px) Montserrat,sans-serif;color:var(--c)}
+.frac{display:inline-grid;text-align:center;font:800 40px/1 Montserrat,sans-serif;color:var(--c)}
 .frac span:first-child{border-bottom:5px solid currentColor;padding:0 8px 6px}
 .frac span:last-child{padding-top:6px}
 .frac.sm{font-size:24px}.frac.sm span:first-child{border-bottom-width:3px;padding-bottom:3px}
@@ -110,8 +110,8 @@ body.l #learn{display:block}
 .strip i.on{background:var(--math)}
 .cmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;width:100%}
 .cmp .col{display:grid;gap:10px;justify-items:center}
-.sign{font:800 54px Unbounded,sans-serif;color:var(--sun);-webkit-text-stroke:2px #b47f00}
-svg text{font-family:Rubik,sans-serif}
+.sign{font:800 54px Montserrat,sans-serif;color:var(--sun);-webkit-text-stroke:2px #b47f00}
+svg text{font-family:Montserrat,sans-serif}
 .pl{width:100%;max-width:440px;aspect-ratio:1;touch-action:manipulation}
 .pl .gl{stroke:var(--line);stroke-width:1}
 .pl .ax{stroke:var(--ink);stroke-width:2}
@@ -149,7 +149,7 @@ svg text{font-family:Rubik,sans-serif}
 @keyframes shake{25%{translate:-8px}75%{translate:8px}}
 .flows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
 .flow{display:grid;gap:8px;justify-items:center;background:var(--soft);border-radius:16px;padding:12px 8px}
-.flow h4{margin:0 0 4px;font:700 13px Unbounded,sans-serif;text-align:center}
+.flow h4{margin:0 0 4px;font:700 13px Montserrat,sans-serif;text-align:center}
 .nd{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 8px;font-size:13px;text-align:center;width:100%;transition:all .25s}
 .nd.d{border-radius:50%/40%;background:var(--sun);color:#2b2200;border-color:#d49b00}
 .nd.on{background:var(--info);color:#fff;border-color:var(--info);scale:1.06}
@@ -157,14 +157,14 @@ svg text{font-family:Rubik,sans-serif}
 .ar{color:var(--mute);font-size:14px;line-height:1}
 .bulbs{display:flex;gap:clamp(8px,1.5vw,16px);flex-wrap:wrap;justify-content:center}
 .bulb{border:0;background:none;display:grid;justify-items:center;gap:4px;padding:0;width:68px}
-.bulb .gl2{width:56px;height:56px;border-radius:50%;background:var(--line);border:3px solid var(--line);transition:all .25s;display:grid;place-items:center;font:800 20px Unbounded,sans-serif;color:var(--mute)}
+.bulb .gl2{width:56px;height:56px;border-radius:50%;background:var(--line);border:3px solid var(--line);transition:all .25s;display:grid;place-items:center;font:800 20px Montserrat,sans-serif;color:var(--mute)}
 .bulb.on .gl2{background:var(--sun);border-color:#f0a800;box-shadow:0 0 0 8px color-mix(in srgb,var(--sun) 30%,transparent),0 0 34px var(--sun);color:#5a3f00}
 .bulb small{font-weight:700;color:var(--mute)}
 .sum{font-size:18px;text-align:center}
-.sum b{color:var(--c);font-family:Unbounded,sans-serif}
+.sum b{color:var(--c);font-family:Montserrat,sans-serif}
 .divs{display:grid;gap:6px;font-size:18px;width:100%;max-width:360px}
 .divs div{display:flex;justify-content:space-between;background:var(--soft);border-radius:10px;padding:8px 14px;animation:pop .4s both}
-.divs div b{color:var(--c);font-family:Unbounded,sans-serif}
+.divs div b{color:var(--c);font-family:Montserrat,sans-serif}
 @keyframes pop{from{opacity:0;translate:0 8px}}
 .pix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr)) auto;gap:3px;width:100%;max-width:380px;align-items:center}
 .pix button{aspect-ratio:1;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:0}
@@ -178,14 +178,14 @@ svg text{font-family:Rubik,sans-serif}
 .qcard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);display:grid;gap:18px;justify-items:center}
 .qcard h3{font-size:clamp(19px,2vw,24px);text-align:center;max-width:30em}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:560px}
-.opts button{border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:16px;font:700 20px Rubik,sans-serif;min-height:60px}
+.opts button{border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:16px;font:700 20px Montserrat,sans-serif;min-height:60px}
 .opts button:hover{border-color:var(--c)}
 .opts button.ok{background:var(--okS);border-color:var(--ok)}
 .opts button.bad{background:var(--badS);border-color:var(--bad)}
 .fb{border-radius:16px;padding:14px 18px;width:100%;max-width:560px;font-size:16px}
 .fb.ok{background:var(--okS);border:2px solid var(--ok)}
 .fb.bad{background:var(--badS);border:2px solid var(--bad)}
-.fb b{display:block;font-family:Unbounded,sans-serif;font-size:15px;margin-bottom:4px}
+.fb b{display:block;font-family:Montserrat,sans-serif;font-size:15px;margin-bottom:4px}
 .res{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;align-items:start}
 .ring{background:var(--cS);border-radius:24px;padding:24px;display:grid;justify-items:center;gap:10px;text-align:center}
 .ring svg{width:180px;height:180px}
@@ -197,6 +197,7 @@ svg text{font-family:Rubik,sans-serif}
 .it p{margin:2px 0 0;font-size:15px;color:var(--mute)}
 .it p b{color:var(--ink)}
 .it .why{background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:6px;color:var(--ink)}
+.subj,.txt .k,.big,.frac,.sum b,.divs div b{color:color-mix(in srgb,var(--c) 62%,#fff)}
 @media(max-width:900px){.lesson,.res{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.worlds{grid-template-columns:minmax(0,1fr)}.world .in{min-height:380px}.flows{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -383,7 +384,7 @@ coord:{subj:'math',grade:'6 сынып',title:'Координаталық жаз
   fig(el){let r=3,s=5;const draw=()=>{el.innerHTML=`<div class="screen"></div><div class="cap">Экран</div><div class="seats">${Array.from({length:6},(_,yy)=>`<b>${yy+1}</b>`+Array.from({length:8},(_,xx)=>`<button class="seat${yy+1===r&&xx+1===s?' on':''}" data-r="${yy+1}" data-s="${xx+1}" aria-label="${yy+1} қатар ${xx+1} орын"></button>`).join('')).join('')}<b></b>${Array.from({length:8},(_,i)=>`<b>${i+1}</b>`).join('')}</div><div class="ticket">Билет: ${r}-қатар, ${s}-орын</div><div class="cap">Орындықты басып, билетіңді ал</div>`;$$('.seat',el).forEach(b=>b.onclick=()=>{r=+b.dataset.r;s=+b.dataset.s;draw()})};draw();}},
  {k:'3-қадам',h:'Төрт ширек',p:['Екі ось жазықтықты төрт бөлікке бөледі. Оларды <b>ширектер</b> деп атайды: I, II, III, IV.','Ширекті таңбалардан білуге болады: I (+; +), II (−; +), III (−; −), IV (+; −).'],life:'Жылу картасында 0-ден жоғары температура плюспен, төмен температура минуспен көрсетіледі. Мұнда да солай.',
   fig(el){const P=plane(el,{});const q=[['I','+; +',1,1,'#ffc533'],['II','−; +',-1,1,'#7ad3ff'],['III','−; −',-1,-1,'#b8a6ff'],['IV','+; −',1,-1,'#7be0a8']];
-   P.bg.innerHTML=q.map(([n,s,sx,sy,c])=>`<rect x="${sx>0?P.o:P.X(-P.R)}" y="${sy>0?P.Y(P.R):P.o}" width="${P.R*P.u}" height="${P.R*P.u}" fill="${c}" opacity=".28"/><text x="${P.X(sx*4)}" y="${P.Y(sy*4)}" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="34" fill="var(--ink)" opacity=".75">${n}</text><text x="${P.X(sx*4)}" y="${P.Y(sy*4)+26}" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">(${s})</text>`).join('');
+   P.bg.innerHTML=q.map(([n,s,sx,sy,c])=>`<rect x="${sx>0?P.o:P.X(-P.R)}" y="${sy>0?P.Y(P.R):P.o}" width="${P.R*P.u}" height="${P.R*P.u}" fill="${c}" opacity=".28"/><text x="${P.X(sx*4)}" y="${P.Y(sy*4)}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="34" fill="var(--ink)" opacity=".75">${n}</text><text x="${P.X(sx*4)}" y="${P.Y(sy*4)+26}" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">(${s})</text>`).join('');
    const path=[[2,5],[-3,2],[-5,-2],[3,-4],[5,1]];let i=0;const go=()=>{const [x,y]=path[i%path.length];P.dyn.innerHTML=dot(P,x,y,'var(--math)');i++};go();every(go,1600);}}
 ],tasks:[
  ...[[3,-2],[-4,1],[0,5]].map(([tx,ty])=>(el,done)=>{const q=`Қазына сандығын ${pt(tx,ty)} нүктесіне қой`;el.innerHTML=`<h3>${q}</h3><div id="pp" style="width:100%;display:grid;justify-items:center"></div><div class="cap">Торды басып, сандықты орналастыр</div>`;let fin=false;const P=plane($('#pp',el),{onPick:(x,y)=>{if(fin)return;fin=true;const ok=x===tx&&y===ty;P.dyn.innerHTML=(ok?'':dot(P,tx,ty,'var(--ok)',true))+chest(P,x,y,ok?'#13a764':'#e8344d');done({ok,q,you:pt(x,y),right:pt(tx,ty),why:`Алдымен x осі бойынша ${tx===0?'орнында қаламыз':tx>0?tx+' бірлік оңға':(-tx)+' бірлік солға'}, содан кейін y бойынша ${ty>0?ty+' бірлік жоғары':(-ty)+' бірлік төмен'} жүреміз.`})}})}),
@@ -414,7 +415,7 @@ alg:{subj:'info',grade:'5 сынып',title:'Алгоритм және робо�
 ]},
 bin:{subj:'info',grade:'7 сынып',title:'Екілік код',steps:[
  {k:'1-қадам',h:'Компьютер неге 0 мен 1-ді түсінеді?',p:['Компьютердің ішінде миллиардтаған кішкентай ажыратқыш бар. Әрқайсысының тек екі күйі болады: ток <b>бар (1)</b> немесе <b>жоқ (0)</b>.','Бір ажыратқыштың күйі, яғни бір 0 немесе 1, <b>бит</b> деп аталады. 8 бит = 1 <b>байт</b>.'],life:'Бөлмедегі шамды қосу (1) және сөндіру (0) — ең қарапайым бит.',
-  fig(el){let on=1;const draw=()=>{el.innerHTML=`<svg class="wire" viewBox="0 0 420 220"><path d="M40 160 H170 M250 160 H380 V60 H300" stroke="var(--line)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M40 160 V60 H230" stroke="var(--line)" stroke-width="10" fill="none" stroke-linecap="round"/>${on?`<path d="M40 160 V60 H230 M250 160 H380 V60 H300 M40 160 H170" stroke="var(--sun)" stroke-width="5" fill="none" stroke-dasharray="6 14" style="animation:flow .8s linear infinite"/>`:''}<rect x="20" y="140" width="40" height="40" rx="8" fill="var(--ink)"/><text x="40" y="166" text-anchor="middle" fill="var(--bg)" font-weight="700">+</text><g id="sw" style="cursor:pointer"><rect x="160" y="140" width="100" height="40" rx="20" fill="${on?'var(--ok)':'var(--line)'}"/><circle cx="${on?240:180}" cy="160" r="16" fill="#fff"/></g><circle cx="265" cy="60" r="34" fill="${on?'var(--sun)':'var(--soft)'}" stroke="${on?'#f0a800':'var(--line)'}" stroke-width="5"/>${on?'<circle cx="265" cy="60" r="54" fill="var(--sun)" opacity=".25"/>':''}<text x="265" y="70" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="30" fill="${on?'#5a3f00':'var(--mute)'}">${on}</text></svg><div class="big">${on?'1 = ток бар':'0 = ток жоқ'}</div><div class="cap">Ажыратқышты бас</div>`;$('#sw',el).onclick=()=>{on^=1;draw()}};draw();}},
+  fig(el){let on=1;const draw=()=>{el.innerHTML=`<svg class="wire" viewBox="0 0 420 220"><path d="M40 160 H170 M250 160 H380 V60 H300" stroke="var(--line)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M40 160 V60 H230" stroke="var(--line)" stroke-width="10" fill="none" stroke-linecap="round"/>${on?`<path d="M40 160 V60 H230 M250 160 H380 V60 H300 M40 160 H170" stroke="var(--sun)" stroke-width="5" fill="none" stroke-dasharray="6 14" style="animation:flow .8s linear infinite"/>`:''}<rect x="20" y="140" width="40" height="40" rx="8" fill="var(--ink)"/><text x="40" y="166" text-anchor="middle" fill="var(--bg)" font-weight="700">+</text><g id="sw" style="cursor:pointer"><rect x="160" y="140" width="100" height="40" rx="20" fill="${on?'var(--ok)':'var(--line)'}"/><circle cx="${on?240:180}" cy="160" r="16" fill="#fff"/></g><circle cx="265" cy="60" r="34" fill="${on?'var(--sun)':'var(--soft)'}" stroke="${on?'#f0a800':'var(--line)'}" stroke-width="5"/>${on?'<circle cx="265" cy="60" r="54" fill="var(--sun)" opacity=".25"/>':''}<text x="265" y="70" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="30" fill="${on?'#5a3f00':'var(--mute)'}">${on}</text></svg><div class="big">${on?'1 = ток бар':'0 = ток жоқ'}</div><div class="cap">Ажыратқышты бас</div>`;$('#sw',el).onclick=()=>{on^=1;draw()}};draw();}},
  {k:'2-қадам',h:'Екілік сандарды оқу',p:['Ондық жүйеде разрядтар 1, 10, 100... Екілік жүйеде әр разряд екі есе өседі: <b>1, 2, 4, 8, 16</b>.','Жанып тұрған шамдардың сандарын қоссақ, санның ондық мәні шығады. Мысалы: 1011₂ = 8 + 2 + 1 = 11.'],life:'Саусақпен санағанда 10-ға дейін ғана санайсың. Екілік әдіспен бір қолдың 5 саусағымен 31-ге дейін санауға болады!',
   fig(el){bulbs(el,5);el.insertAdjacentHTML('beforeend','<div class="cap">Шамдарды басып, сан құрастыр</div>')}},
  {k:'3-қадам',h:'Ондық саннан екілік кодқа',p:['Санды 2-ге қалдық 0 болғанша бөле береміз. Әр бөлудің <b>қалдығын</b> жазамыз.','Қалдықтарды <b>төменнен жоғары</b> қарай оқысақ, екілік код шығады.'],life:'Осы әдіспен компьютер сен терген кез келген санды өз тіліне аударады.',
@@ -465,7 +466,7 @@ function result(id,res){
   const b=store.get('best:'+id);if(!b||n>b[0])store.set('best:'+id,[n,N]);tabs(id);
   const msg=p===1?'Тамаша! Барлығы дұрыс!':p>=.7?'Жақсы нәтиже! Аздап қана қалды.':p>=.4?'Жаман емес. Қателерді қарап, қайта байқап көр.':'Сабақты қайта қарап шық, сосын тағы көр.';
   const other=S.topics.find(x=>x!==id),C=2*Math.PI*70;
-  L.innerHTML=`<div class="quiz res"><div class="ring"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" fill="none" stroke="var(--line)" stroke-width="18"/><circle cx="90" cy="90" r="70" fill="none" stroke="${p>=.7?'var(--ok)':p>=.4?'var(--sun)':'var(--bad)'}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray 1s"/><text x="90" y="100" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="34" fill="var(--ink)">${n}/${N}</text></svg><h2 style="font-size:22px">${msg}</h2><p style="margin:0;color:var(--mute)">${t.title}: ${N} тапсырманың ${n}-і дұрыс орындалды.</p><div class="btns" style="justify-content:center"><button class="b" id="ag">Қайта тапсыру</button><button class="b g" id="rd">Сабақты қайта оқу</button><button class="b s" id="ot">Келесі тақырып: ${T[other].title}</button></div></div><div><h3 style="font-size:20px;margin-bottom:12px">Жауаптарыңды тексер</h3><div class="list">${res.map((r,i)=>`<div class="it${r.ok?'':' x'}"><span class="n">${r.ok?'✓':'✗'}</span><div><b>${i+1}. ${r.q}</b><p>Сенің жауабың: <b>${r.you}</b>${r.ok?'':` · Дұрысы: <b>${r.right}</b>`}</p>${r.ok?'':`<div class="why">${r.why}</div>`}</div></div>`).join('')}</div></div></div>`;
+  L.innerHTML=`<div class="quiz res"><div class="ring"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" fill="none" stroke="var(--line)" stroke-width="18"/><circle cx="90" cy="90" r="70" fill="none" stroke="${p>=.7?'var(--ok)':p>=.4?'var(--sun)':'var(--bad)'}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray 1s"/><text x="90" y="100" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="34" fill="var(--ink)">${n}/${N}</text></svg><h2 style="font-size:22px">${msg}</h2><p style="margin:0;color:var(--mute)">${t.title}: ${N} тапсырманың ${n}-і дұрыс орындалды.</p><div class="btns" style="justify-content:center"><button class="b" id="ag">Қайта тапсыру</button><button class="b g" id="rd">Сабақты қайта оқу</button><button class="b s" id="ot">Келесі тақырып: ${T[other].title}</button></div></div><div><h3 style="font-size:20px;margin-bottom:12px">Жауаптарыңды тексер</h3><div class="list">${res.map((r,i)=>`<div class="it${r.ok?'':' x'}"><span class="n">${r.ok?'✓':'✗'}</span><div><b>${i+1}. ${r.q}</b><p>Сенің жауабың: <b>${r.you}</b>${r.ok?'':` · Дұрысы: <b>${r.right}</b>`}</p>${r.ok?'':`<div class="why">${r.why}</div>`}</div></div>`).join('')}</div></div></div>`;
   $('#ag').onclick=()=>quiz(id);$('#rd').onclick=()=>step(id,0);$('#ot').onclick=()=>{location.hash=other};
   window.scrollTo({top:0});
 }
