@@ -206,6 +206,62 @@ svg text{font-family:Montserrat,sans-serif}
 .it p b{color:var(--ink)}
 .it .why{background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:6px;color:var(--ink)}
 :root[data-mode=dark] :is(.subj,.txt .k,.big,.frac,.sum b,.divs div b){color:color-mix(in srgb,var(--c) 62%,#fff)}
+
+/* animations */
+.lesson>*{animation:slideIn .45s both}
+.lesson>.fig{animation-delay:.1s}
+@keyframes slideIn{from{opacity:0;transform:translateY(16px)}}
+.b{transition:transform .15s,filter .15s}
+.b:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:20px;align-items:end;position:relative}
+.hm{position:relative;display:grid;justify-items:center}
+.hm .mascot{width:190px}
+.bub{position:absolute;top:-6px;right:150px;background:var(--sun);color:#2b2200;font-weight:700;font-size:14px;padding:8px 12px;border-radius:14px 14px 2px 14px;white-space:nowrap;animation:bubp 4s ease-in-out infinite}
+@keyframes bubp{0%,8%{opacity:0;scale:.6}14%,85%{opacity:1;scale:1}95%,100%{opacity:0;scale:.6}}
+.mascot{overflow:visible}
+.mascot .mb{animation:bob2 2.4s ease-in-out infinite}
+@keyframes bob2{50%{transform:translateY(-10px)}}
+.mascot .sh{transform-box:fill-box;transform-origin:center;animation:shd 2.4s ease-in-out infinite}
+@keyframes shd{50%{transform:scaleX(.75);opacity:.08}}
+.mascot .arm{transform-box:view-box;transform-origin:154px 140px;animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-125deg)}50%{transform:rotate(-165deg)}}
+.mascot .eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.mascot .ant{animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{to{fill:#ff5b3a}}
+.mascot.ok .mb{animation:jump .45s ease 3}
+@keyframes jump{50%{transform:translateY(-26px)}}
+.mascot.bad .mb{animation:shake .4s 2}
+.floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:28px}
+.fl{position:absolute;bottom:-40px;font:800 24px Montserrat,sans-serif;color:#fff;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.55}85%{opacity:.4}100%{transform:translateY(-520px) rotate(300deg);opacity:0}}
+.walk{animation:walk 8s ease-in-out infinite}
+@keyframes walk{0%,100%{transform:translateZ(25px) translate(0,0)}25%{transform:translateZ(25px) translate(90px,0)}50%{transform:translateZ(25px) translate(90px,-90px)}75%{transform:translateZ(25px) translate(0,-90px)}}
+.pz{animation:bob 3.2s ease-in-out infinite,rot 14s linear infinite}
+@keyframes rot{to{rotate:360deg}}
+.scene{margin-left:auto;display:flex;gap:16px;align-items:center;height:64px}
+.sc-rot{display:inline-block;width:56px;animation:rot 8s linear infinite}
+.sc-rot svg{width:56px!important}
+.sc-f{animation:pulse 1.6s ease-in-out infinite}
+.sc-dot{animation:dotmv 5s ease-in-out infinite}
+@keyframes dotmv{0%,100%{transform:translate(0,0)}25%{transform:translate(24px,-14px)}50%{transform:translate(-20px,-18px)}75%{transform:translate(-14px,14px)}}
+.sc-walk{width:120px;height:64px;position:relative}
+.sc-walk .mascot{width:44px;position:absolute;left:0;top:0;animation:pace 5s ease-in-out infinite}
+@keyframes pace{0%,100%{transform:translateX(0)}50%{transform:translateX(70px)}}
+.sc-star{width:22px;height:22px;background:var(--sun);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);position:absolute;right:0;top:20px;animation:pulse 1.4s infinite}
+.sc-bits{display:flex;gap:4px}
+.sc-bits span{width:22px;height:30px;border-radius:6px;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font:800 14px Montserrat,sans-serif;color:var(--c)}
+.sc-bits span::before{content:"0";animation:flip 2.4s steps(1) infinite;animation-delay:inherit}
+@keyframes flip{0%{content:"0"}50%{content:"1"}}
+.qwrap{position:relative}
+.quiz .qbar{margin-right:110px}
+@media(max-width:700px){.quiz .qbar{margin-right:0}}
+.qm{position:absolute;right:-8px;top:-46px;width:92px;z-index:3;pointer-events:none}
+.qm .say{position:absolute;right:84px;top:6px;background:var(--sun);color:#2b2200;font-weight:700;font-size:13px;padding:6px 10px;border-radius:12px 12px 2px 12px;white-space:nowrap;animation:pop .3s both}
+.qm .say.bad{background:var(--bad);color:#fff}
+.cf{position:fixed;width:9px;height:14px;border-radius:2px;z-index:99;pointer-events:none}
+.ring .mascot{width:110px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hm{display:none}.scene{display:none}.qm{display:none}}
 @media(max-width:900px){.lesson,.res{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.worlds{grid-template-columns:minmax(0,1fr)}.world .in{min-height:380px}.flows{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -220,9 +276,10 @@ svg text{font-family:Montserrat,sans-serif}
 
 <main id="home">
   <div class="wrap">
-    <section class="hero">
+    <section class="hero"><div>
       <h1>Математика мен информатиканы ойнап үйрен</h1>
-      <p>5-7 сынып бағдарламасындағы тақырыптар қозғалатын суреттер, 3D фигуралар және ойын тапсырмалары арқылы түсіндіріледі. Пәнді таңда да, бірден баста.</p>
+      <p>5-7 сынып бағдарламасындағы тақырыптар қозғалатын суреттер, 3D фигуралар және ойын тапсырмалары арқылы түсіндіріледі. Пәнді таңда да, бірден баста.</p></div>
+      <div class="hm"><span class="bub">Сәлем! Бірге үйренейік!</span><div id="hmas"></div></div>
     </section>
     <section class="worlds">
       <a class="world m" href="#math" id="wM" style="text-decoration:none"><div class="in">
@@ -231,7 +288,7 @@ svg text{font-family:Montserrat,sans-serif}
         <div class="stage">
           <div class="plane">
             <div class="cube spin" style="--s:58px;left:50px;top:170px;--z:70px"><i style="background:#ffc533;color:#7a4b00">½</i><i style="background:#ffd666;color:#7a4b00">¾</i><i style="background:#ffb800">⅓</i><i style="background:#ffb800">⅔</i><i style="background:#ffe08a"></i><i style="background:#e9a500"></i></div>
-            <svg class="bob" viewBox="0 0 120 120" style="position:absolute;left:150px;top:140px;width:120px;height:120px;transform:translateZ(20px)"><circle cx="60" cy="60" r="56" fill="#ffe2a8" stroke="#e9a24a" stroke-width="7"/><path d="M60 60 L60 4 A56 56 0 0 1 116 60 Z" fill="#fff" opacity=".25"/><path d="M60 60 L116 60 A56 56 0 0 1 60 116 Z" fill="#c9311f"/><path d="M60 60 L60 116 A56 56 0 0 1 4 60 Z" fill="#c9311f"/><circle cx="80" cy="82" r="6" fill="#7a1a10"/><circle cx="40" cy="80" r="6" fill="#7a1a10"/></svg>
+            <svg class="pz" viewBox="0 0 120 120" style="position:absolute;left:150px;top:140px;width:120px;height:120px;transform:translateZ(20px)"><circle cx="60" cy="60" r="56" fill="#ffe2a8" stroke="#e9a24a" stroke-width="7"/><path d="M60 60 L60 4 A56 56 0 0 1 116 60 Z" fill="#fff" opacity=".25"/><path d="M60 60 L116 60 A56 56 0 0 1 60 116 Z" fill="#c9311f"/><path d="M60 60 L60 116 A56 56 0 0 1 4 60 Z" fill="#c9311f"/><circle cx="80" cy="82" r="6" fill="#7a1a10"/><circle cx="40" cy="80" r="6" fill="#7a1a10"/></svg>
             <div style="position:absolute;left:209px;top:59px;width:22px;height:22px;border-radius:50%;background:#ffc533;box-shadow:0 0 0 6px rgba(255,197,51,.35);transform:translateZ(2px)"></div>
           </div>
         </div>
@@ -243,7 +300,7 @@ svg text{font-family:Montserrat,sans-serif}
         <div class="stage">
           <div class="plane">
             <div class="cube spin" style="--s:58px;left:200px;top:150px;--z:70px"><i style="background:#ffc533;color:#4a3500">1</i><i style="background:#fff;color:#2338d6">0</i><i style="background:#ffd666;color:#4a3500">1</i><i style="background:#e8ecff;color:#2338d6">0</i><i style="background:#ffe08a"></i><i style="background:#c9d2ff"></i></div>
-            <div class="cube bob" style="--s:50px;left:60px;top:180px;transform:translateZ(25px)"><i style="background:#14162b"><svg viewBox="0 0 40 20" width="30"><rect x="4" y="5" width="9" height="9" rx="2" fill="#ffc533"/><rect x="27" y="5" width="9" height="9" rx="2" fill="#ffc533"/></svg></i><i style="background:#14162b"></i><i style="background:#262a4a"></i><i style="background:#262a4a"></i><i style="background:#3a3f66"></i><i style="background:#0a0b18"></i></div>
+            <div class="cube walk" style="--s:50px;left:60px;top:180px"><i style="background:#14162b"><svg viewBox="0 0 40 20" width="30"><rect x="4" y="5" width="9" height="9" rx="2" fill="#ffc533"/><rect x="27" y="5" width="9" height="9" rx="2" fill="#ffc533"/></svg></i><i style="background:#14162b"></i><i style="background:#262a4a"></i><i style="background:#262a4a"></i><i style="background:#3a3f66"></i><i style="background:#0a0b18"></i></div>
             <div style="position:absolute;left:60px;top:60px;width:30px;height:120px;background:rgba(255,255,255,.28);border-radius:4px"></div>
             <div style="position:absolute;left:120px;top:210px;width:120px;height:30px;background:rgba(255,197,51,.6);border-radius:4px"></div>
           </div>
@@ -261,7 +318,7 @@ svg text{font-family:Montserrat,sans-serif}
 </main>
 
 <main id="learn">
-  <div class="lhead"><div class="wrap"><span class="subj" id="subj">Математика</span><div class="tabs" id="tabs"></div></div></div>
+  <div class="lhead"><div class="wrap"><span class="subj" id="subj">Математика</span><div class="tabs" id="tabs"></div><div class="scene" id="scene"></div></div></div>
   <div class="wrap"><section class="lesson" id="lesson"></section></div>
 </main>
 
@@ -446,11 +503,27 @@ const SUBJ={math:{name:'Математика',topics:['frac','coord'],c:'var(--m
 /* shortest path for robot hints */
 function sol(m){const q=[[m.s[0],m.s[1],'']],seen=new Set([m.s+'']);while(q.length){const [x,y,p]=q.shift();if(x===m.g[0]&&y===m.g[1])return [...p].map(c=>ARW[c]).join(' ');for(const c of 'RDLU'){const [dx,dy]=DXY[c],nx=x+dx,ny=y+dy,k=nx+','+ny;if(nx<0||ny<0||nx>=m.W||ny>=m.H||m.w.has(k)||seen.has(k))continue;seen.add(k);q.push([nx,ny,p+c])}}return ''}
 
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mascot(m=''){const mouth=m==='bad'?'M84 100 q16 -10 32 0':'M84 92 q16 12 32 0';
+ return`<svg class="mascot ${m}" viewBox="0 0 200 230"><ellipse class="sh" cx="100" cy="222" rx="50" ry="7" fill="#000" opacity=".15"/><g class="mb"><line x1="100" y1="22" x2="100" y2="40" stroke="#14162b" stroke-width="5"/><circle class="ant" cx="100" cy="17" r="9" fill="#ffc533"/><rect x="40" y="38" width="120" height="86" rx="26" fill="#3557ff"/><rect x="54" y="52" width="92" height="58" rx="16" fill="#14162b"/><rect class="eye" x="74" y="64" width="14" height="18" rx="6" fill="#7df9ff"/><rect class="eye" x="112" y="64" width="14" height="18" rx="6" fill="#7df9ff"/><path d="${mouth}" stroke="#7df9ff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="62" y="130" width="76" height="62" rx="18" fill="#ff5b3a"/><circle cx="100" cy="160" r="11" fill="#ffc533"/><rect x="36" y="136" width="20" height="44" rx="10" fill="#3557ff"/><g class="arm"><rect x="144" y="136" width="20" height="44" rx="10" fill="#3557ff"/></g><rect x="72" y="192" width="18" height="22" rx="6" fill="#14162b"/><rect x="110" y="192" width="18" height="22" rx="6" fill="#14162b"/></g></svg>`}
+function confetti(el){if(RM)return;const b=el.getBoundingClientRect(),cols=['#ff5b3a','#3557ff','#ffc533','#13a764','#b8a6ff'];
+ for(let i=0;i<50;i++){const d=document.createElement('i');d.className='cf';d.style.left=(b.left+b.width/2)+'px';d.style.top=(b.top+Math.min(b.height/3,200))+'px';d.style.background=cols[i%5];document.body.appendChild(d);
+  const a=Math.random()*Math.PI*2,v=120+Math.random()*240;d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+200}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1100+Math.random()*600,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>d.remove()}}
+$('#hmas').innerHTML=mascot('');
+$$('.world .in').forEach((inr,wi)=>{const sy=wi?['0','1','{ }','→','01','if','↺','1']:['½','x','y','¾','+','÷','(2;3)','⅓'];
+ inr.insertAdjacentHTML('afterbegin',`<div class="floaters">${sy.map((c,i)=>`<span class="fl" style="left:${8+i*11.5}%;animation-duration:${7+(i*37%5)}s;animation-delay:${-(i*1.3)}s">${c}</span>`).join('')}</div>`)});
+const SCENE={
+ frac:()=>`<span class="sc-rot">${pizza(8,new Set([0,1,2]),60)}</span><span class="sc-f">${fr(3,8,1)}</span>`,
+ coord:()=>`<svg viewBox="0 0 100 64" width="100" height="64"><g stroke="var(--line)" stroke-width="1">${[10,30,50,70,90].map(x=>`<line x1="${x}" y1="2" x2="${x}" y2="62"/>`).join('')}${[12,32,52].map(y=>`<line x1="2" y1="${y}" x2="98" y2="${y}"/>`).join('')}</g><line x1="2" y1="32" x2="98" y2="32" stroke="var(--ink)" stroke-width="2"/><line x1="50" y1="2" x2="50" y2="62" stroke="var(--ink)" stroke-width="2"/><circle class="sc-dot" cx="50" cy="32" r="6" fill="var(--math)" stroke="#fff" stroke-width="2"/></svg>`,
+ alg:()=>`<div class="sc-walk">${mascot('')}<span class="sc-star"></span></div>`,
+ bin:()=>`<div class="sc-bits">${[0,1,2,3,4,5,6,7].map(i=>`<span style="animation-delay:${-(i*0.7%2.4).toFixed(1)}s"></span>`).join('')}</div>`
+};
 /* ---------- views ---------- */
 const L=$('#lesson');
 let cur=null;
 function setSubj(s){const S=SUBJ[s];document.documentElement.style.setProperty('--c',S.c);document.documentElement.style.setProperty('--cS',S.cS);}
-function tabs(id){const t=T[id],S=SUBJ[t.subj];$('#subj').textContent=S.name;$('#tabs').innerHTML=S.topics.map(k=>{const b=store.get('best:'+k);return`<button class="tab${k===id?' on':''}" data-k="${k}">${T[k].title}<small>${T[k].grade}${b?` · <em>Үздік: ${b[0]}/${b[1]}</em>`:''}</small></button>`}).join('');$$('.tab').forEach(b=>b.onclick=()=>{location.hash=b.dataset.k})}
+function tabs(id){const t=T[id],S=SUBJ[t.subj];$('#subj').textContent=S.name;$('#tabs').innerHTML=S.topics.map(k=>{const b=store.get('best:'+k);return`<button class="tab${k===id?' on':''}" data-k="${k}">${T[k].title}<small>${T[k].grade}${b?` · <em>Үздік: ${b[0]}/${b[1]}</em>`:''}</small></button>`}).join('');$$('.tab').forEach(b=>b.onclick=()=>{location.hash=b.dataset.k});$('#scene').innerHTML=SCENE[id]()}
 function step(id,i){
   clearT();const t=T[id],s=t.steps[i],last=i===t.steps.length-1;
   L.innerHTML=`<div class="txt"><span class="k">${t.grade} · ${t.title} · ${s.k}</span><h2>${s.h}</h2>${s.p.map(x=>`<p>${x}</p>`).join('')}<div class="life"><b>Өмірде</b>${s.life}</div><div class="dots">${t.steps.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="btns">${i?'<button class="b g" id="bk">← Артқа</button>':''}${last?'<button class="b s" id="nx">Тапсырмаға өту →</button>':'<button class="b" id="nx">Келесі қадам →</button>'}</div></div><div class="fig" id="fg"></div>`;
@@ -462,9 +535,9 @@ function step(id,i){
 function quiz(id){
   clearT();const t=T[id],res=[];let k=0;
   const draw=()=>{
-    L.innerHTML=`<div class="quiz"><div class="txt"><span class="k">${t.title} · Тапсырма ${k+1} / ${t.tasks.length}</span></div><div class="qbar">${t.tasks.map((_,j)=>`<i class="${j<res.length?(res[j].ok?'ok':'bad'):j===k?'cur':''}"></i>`).join('')}</div><div class="qcard" id="qc"></div></div>`;
+    L.innerHTML=`<div class="quiz"><div class="txt"><span class="k">${t.title} · Тапсырма ${k+1} / ${t.tasks.length}</span></div><div class="qbar">${t.tasks.map((_,j)=>`<i class="${j<res.length?(res[j].ok?'ok':'bad'):j===k?'cur':''}"></i>`).join('')}</div><div class="qwrap"><div class="qm" id="qm">${mascot("")}</div><div class="qcard" id="qc"></div></div></div>`;
     const qc=$('#qc');
-    t.tasks[k](qc,r=>{res.push(r);$$('.qbar i')[k].className=r.ok?'ok':'bad';
+    t.tasks[k](qc,r=>{res.push(r);$('#qm').innerHTML=mascot(r.ok?'ok':'bad')+`<span class="say${r.ok?'':' bad'}">${r.ok?'Жарайсың!':'Ештеңе етпейді!'}</span>`;if(r.ok)confetti(qc);$$('.qbar i')[k].className=r.ok?'ok':'bad';
       qc.insertAdjacentHTML('beforeend',`<div class="fb ${r.ok?'ok':'bad'}"><b>${r.ok?'Дұрыс! Жарайсың!':'Қате болды'}</b>${r.ok?'':`Дұрыс жауап: <b style="display:inline;font-family:inherit">${r.right}</b><br>`}${r.why||''}</div><button class="b" id="qn">${k===t.tasks.length-1?'Нәтижені көру':'Келесі тапсырма →'}</button>`);
       $('#qn').onclick=()=>{k++;k<t.tasks.length?draw():result(id,res)};$('#qn').focus();});
     window.scrollTo({top:0});
@@ -475,8 +548,8 @@ function result(id,res){
   const b=store.get('best:'+id);if(!b||n>b[0])store.set('best:'+id,[n,N]);tabs(id);
   const msg=p===1?'Тамаша! Барлығы дұрыс!':p>=.7?'Жақсы нәтиже! Аздап қана қалды.':p>=.4?'Жаман емес. Қателерді қарап, қайта байқап көр.':'Сабақты қайта қарап шық, сосын тағы көр.';
   const other=S.topics.find(x=>x!==id),C=2*Math.PI*70;
-  L.innerHTML=`<div class="quiz res"><div class="ring"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" fill="none" stroke="var(--line)" stroke-width="18"/><circle cx="90" cy="90" r="70" fill="none" stroke="${p>=.7?'var(--ok)':p>=.4?'var(--sun)':'var(--bad)'}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray 1s"/><text x="90" y="100" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="34" fill="var(--ink)">${n}/${N}</text></svg><h2 style="font-size:22px">${msg}</h2><p style="margin:0;color:var(--mute)">${t.title}: ${N} тапсырманың ${n}-і дұрыс орындалды.</p><div class="btns" style="justify-content:center"><button class="b" id="ag">Қайта тапсыру</button><button class="b g" id="rd">Сабақты қайта оқу</button><button class="b s" id="ot">Келесі тақырып: ${T[other].title}</button></div></div><div><h3 style="font-size:20px;margin-bottom:12px">Жауаптарыңды тексер</h3><div class="list">${res.map((r,i)=>`<div class="it${r.ok?'':' x'}"><span class="n">${r.ok?'✓':'✗'}</span><div><b>${i+1}. ${r.q}</b><p>Сенің жауабың: <b>${r.you}</b>${r.ok?'':` · Дұрысы: <b>${r.right}</b>`}</p>${r.ok?'':`<div class="why">${r.why}</div>`}</div></div>`).join('')}</div></div></div>`;
-  $('#ag').onclick=()=>quiz(id);$('#rd').onclick=()=>step(id,0);$('#ot').onclick=()=>{location.hash=other};
+  L.innerHTML=`<div class="quiz res"><div class="ring"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" fill="none" stroke="var(--line)" stroke-width="18"/><circle cx="90" cy="90" r="70" fill="none" stroke="${p>=.7?'var(--ok)':p>=.4?'var(--sun)':'var(--bad)'}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray 1s"/><text x="90" y="100" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="34" fill="var(--ink)">${n}/${N}</text></svg>${mascot(p>=.7?"ok":p>=.4?"":"bad")}<h2 style="font-size:22px">${msg}</h2><p style="margin:0;color:var(--mute)">${t.title}: ${N} тапсырманың ${n}-і дұрыс орындалды.</p><div class="btns" style="justify-content:center"><button class="b" id="ag">Қайта тапсыру</button><button class="b g" id="rd">Сабақты қайта оқу</button><button class="b s" id="ot">Келесі тақырып: ${T[other].title}</button></div></div><div><h3 style="font-size:20px;margin-bottom:12px">Жауаптарыңды тексер</h3><div class="list">${res.map((r,i)=>`<div class="it${r.ok?'':' x'}"><span class="n">${r.ok?'✓':'✗'}</span><div><b>${i+1}. ${r.q}</b><p>Сенің жауабың: <b>${r.you}</b>${r.ok?'':` · Дұрысы: <b>${r.right}</b>`}</p>${r.ok?'':`<div class="why">${r.why}</div>`}</div></div>`).join('')}</div></div></div>`;
+  if(p>=.7)later(()=>confetti($('.ring')),300);$('#ag').onclick=()=>quiz(id);$('#rd').onclick=()=>step(id,0);$('#ot').onclick=()=>{location.hash=other};
   window.scrollTo({top:0});
 }
 function route(){
