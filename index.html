@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инфомат интерактив</title>
+<meta name="claude:search" content="Интерактивті оқу сайты 5-7 сынып оқушыларына: математика және информатика. Жай бөлшектер, координаталық жазықтық, алгоритм және екілік код тақырыптары анимациялар, 3D карточкалар және ойын тапсырмалары арқылы түсіндіріледі. Тапсырмадан кейін оқушы нәтижесін және қателерін бірден көреді.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: bright, playful but clean, for 10-13 year olds on a laptop
+   IDEA   a toy lab: two glowing 3D "worlds" (math coral, informatics blue) on a white desk
+   PICTURE home: two tilting 3D cards with CSS-3D scenes; lessons: a large live figure beside short text
+   COLOUR white ground, ink #14162b, coral #ff5b3a, electric blue #3557ff, sun #ffc533
+   TYPE   Unbounded (display) + Rubik (text), both with Kazakh Cyrillic
+   LAYOUT laptop: header, title row, two cards side by side; lesson: text left 40%, figure right 60%; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1124);--ink:light-dark(#14162b,#eef0ff);--mute:light-dark(#5b5f7d,#a8acd0);--soft:light-dark(#f4f6ff,#171b36);--line:light-dark(#e2e5f4,#2a2f57);--card:light-dark(#ffffff,#141831);--math:#ff5b3a;--mathS:light-dark(#fff1ec,#33190f);--info:#3557ff;--infoS:light-dark(#eef1ff,#18204d);--sun:#ffc533;--ok:#13a764;--okS:light-dark(#e6f8ef,#0f2c20);--bad:#e8344d;--badS:light-dark(#fdecef,#341219);--c:var(--info);--cS:var(--infoS)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Rubik,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px Unbounded,sans-serif;text-decoration:none;color:var(--ink)}
+.logo b{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--math) 50%,var(--info) 50%);display:grid;place-items:center;color:#fff;font-size:15px}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+nav a{padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--ink);color:var(--bg)}
+.hero{padding:clamp(28px,4vw,52px) 0 18px}
+.hero h1{font-size:clamp(30px,4.4vw,52px);max-width:16em}
+.hero p{color:var(--mute);font-size:17px;max-width:46em;margin:14px 0 0}
+.worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);padding:18px 0 clamp(32px,5vw,64px)}
+.world{position:relative;border:0;padding:0;text-align:left;border-radius:28px;perspective:1000px;background:none}
+.world .in{position:relative;border-radius:28px;padding:26px 26px 22px;min-height:440px;transform-style:preserve-3d;transition:transform .25s ease-out;display:flex;flex-direction:column;overflow:hidden}
+.world.m .in{background:linear-gradient(160deg,#ff7a52,#ff4b3a 60%,#e8382b);color:#fff}
+.world.i .in{background:linear-gradient(160deg,#5573ff,#3557ff 60%,#2338d6);color:#fff}
+.world h2{font-size:clamp(26px,3vw,40px);transform:translateZ(40px)}
+.world .tp{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;transform:translateZ(30px)}
+.world .tp span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:14px;font-weight:500}
+.world .go{margin-top:auto;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#14162b;font-weight:700;padding:13px 22px;border-radius:999px;align-self:flex-start;transform:translateZ(50px);box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.world:hover .go{background:var(--sun)}
+.stage{perspective:900px;position:relative;flex:1;min-height:250px;transform-style:preserve-3d}
+.plane{position:absolute;left:50%;top:52%;width:300px;height:300px;margin:-150px 0 0 -150px;transform:rotateX(60deg) rotateZ(-35deg);transform-style:preserve-3d;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:30px 30px;border-radius:16px;background-color:rgba(255,255,255,.08)}
+.cube{--s:60px;position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font:800 22px Unbounded,sans-serif;font-style:normal;border-radius:6px}
+.cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.spin{animation:spin 9s linear infinite}
+@keyframes spin{from{transform:translateZ(var(--z,90px)) rotateX(0) rotateY(0)}to{transform:translateZ(var(--z,90px)) rotateX(360deg) rotateY(360deg)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{translate:0 0 26px}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:0 0 56px}
+.how div{background:var(--soft);border-radius:20px;padding:20px}
+.how h3{font-size:17px;margin-bottom:6px}
+.how p{margin:0;color:var(--mute)}
+.how svg{width:44px;height:44px;margin-bottom:8px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0}
+/* learn */
+#learn{display:none}
+body.l #home{display:none}
+body.l #learn{display:block}
+.lhead{background:var(--cS);border-bottom:1px solid var(--line)}
+.lhead .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;text-align:left;line-height:1.25}
+.tab small{display:block;color:var(--mute);font-size:13px}
+.tab.on{border-color:var(--c);box-shadow:0 4px 0 var(--c)}
+.tab em{font-style:normal;color:var(--ok);font-size:13px;font-weight:600}
+.subj{font:700 15px Unbounded,sans-serif;color:var(--c);margin-right:6px}
+.lesson{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);padding:clamp(20px,3vw,36px) 0 48px;align-items:start}
+.txt h2{font-size:clamp(24px,2.6vw,34px);margin:6px 0 12px}
+.txt .k{font-weight:600;color:var(--c);font-size:14px}
+.txt p{margin:0 0 12px;font-size:17px}
+.life{background:var(--sun);color:#2b2200;border-radius:16px;padding:14px 16px;margin:16px 0;font-size:16px}
+.life b{display:block;font-family:Unbounded,sans-serif;font-size:13px;margin-bottom:4px}
+.dots{display:flex;gap:6px;margin:18px 0}
+.dots i{height:8px;flex:1;max-width:46px;border-radius:9px;background:var(--line)}
+.dots i.on{background:var(--c)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.b{border:0;border-radius:14px;padding:12px 20px;font-weight:700;background:var(--c);color:#fff;min-height:46px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.b:active{translate:0 3px;box-shadow:0 1px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.b.g{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.b.s{background:var(--sun);color:#2b2200;box-shadow:0 4px 0 #d49b00}
+.b[disabled]{opacity:.45;pointer-events:none}
+.fig{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(14px,2vw,24px);min-height:420px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;position:relative}
+.fig .cap{color:var(--mute);font-size:14px;text-align:center}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.pm{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--soft);font-size:22px;font-weight:700}
+.big{font:800 clamp(34px,4vw,56px) Unbounded,sans-serif;color:var(--c)}
+.frac{display:inline-grid;text-align:center;font:800 40px/1 Unbounded,sans-serif;color:var(--c)}
+.frac span:first-child{border-bottom:5px solid currentColor;padding:0 8px 6px}
+.frac span:last-child{padding-top:6px}
+.frac.sm{font-size:24px}.frac.sm span:first-child{border-bottom-width:3px;padding-bottom:3px}
+.slice{cursor:pointer;transition:fill .2s,transform .2s;transform-origin:center;transform-box:fill-box}
+.slice:hover{filter:brightness(1.06)}
+.strip{display:flex;height:42px;border-radius:10px;overflow:hidden;border:2px solid var(--ink);width:100%}
+.strip i{flex:1;border-right:2px solid var(--ink);background:var(--soft);transition:background .3s}
+.strip i:last-child{border-right:0}
+.strip i.on{background:var(--math)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;width:100%}
+.cmp .col{display:grid;gap:10px;justify-items:center}
+.sign{font:800 54px Unbounded,sans-serif;color:var(--sun);-webkit-text-stroke:2px #b47f00}
+svg text{font-family:Rubik,sans-serif}
+.pl{width:100%;max-width:440px;aspect-ratio:1;touch-action:manipulation}
+.pl .gl{stroke:var(--line);stroke-width:1}
+.pl .ax{stroke:var(--ink);stroke-width:2}
+.pl .tk{fill:var(--mute);font-size:12px}
+.pl .hit{fill:transparent;cursor:crosshair}
+.pt{transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.seats{display:grid;grid-template-columns:auto repeat(8,minmax(0,1fr));gap:6px;width:100%;max-width:460px}
+.seats b{font-size:13px;color:var(--mute);display:grid;place-items:center}
+.seat{aspect-ratio:1;border:0;border-radius:8px 8px 4px 4px;background:var(--line);min-height:30px}
+.seat.on{background:var(--math);box-shadow:0 0 0 3px var(--sun)}
+.screen{width:100%;max-width:460px;height:14px;border-radius:50%/0 0 100% 100%;background:var(--ink);opacity:.8;text-align:center}
+.ticket{background:var(--sun);color:#2b2200;font-weight:700;padding:10px 16px;border-radius:12px;font-size:15px}
+.grid{display:grid;gap:4px;width:100%;max-width:480px}
+.cell{aspect-ratio:1;border-radius:8px;background:var(--soft);border:2px solid var(--line);position:relative;display:grid;place-items:center}
+.cell.w{background:repeating-linear-gradient(45deg,#7a7f9e 0 6px,#5f6382 6px 12px);border-color:#5f6382}
+.cell.g::after{content:"";width:60%;height:60%;background:var(--sun);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.18}}
+.cell.trail{background:color-mix(in srgb,var(--info) 18%,var(--soft))}
+.cell.crash{background:var(--badS);border-color:var(--bad)}
+.robot{position:absolute;inset:0;margin:auto;width:76%;height:76%;border-radius:10px;background:var(--info);box-shadow:inset 0 -6px 0 #2238c9;display:grid;place-items:center;z-index:2;transition:transform .2s}
+.robot::before{content:"";width:58%;height:22%;background:repeating-linear-gradient(90deg,#fff 0 30%,transparent 30% 70%,#fff 70%);border-radius:4px}
+.robot::after{content:"";position:absolute;top:-22%;width:8%;height:24%;background:var(--sun);border-radius:4px}
+.prog{display:flex;gap:6px;flex-wrap:wrap;min-height:48px;padding:8px;border-radius:14px;background:var(--soft);width:100%;max-width:480px;align-items:center}
+.prog span{width:38px;height:38px;border-radius:10px;background:var(--info);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.prog span.cur{background:var(--sun);color:#2b2200;scale:1.12}
+.prog span.err{background:var(--bad)}
+.prog .ph{color:var(--mute);font-size:14px;padding:0 6px}
+.pal{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pal button{width:52px;height:52px;border-radius:14px;border:0;background:var(--info);color:#fff;font-size:24px;font-weight:700;box-shadow:0 4px 0 #2238c9}
+.pal button.x{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line);font-size:15px;width:auto;padding:0 14px}
+.order{display:grid;gap:8px;width:100%;max-width:440px}
+.order button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;font-weight:500;min-height:48px}
+.order button.done{background:var(--okS);border-color:var(--ok);pointer-events:none}
+.order button.no{animation:shake .4s;border-color:var(--bad);background:var(--badS)}
+@keyframes shake{25%{translate:-8px}75%{translate:8px}}
+.flows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.flow{display:grid;gap:8px;justify-items:center;background:var(--soft);border-radius:16px;padding:12px 8px}
+.flow h4{margin:0 0 4px;font:700 13px Unbounded,sans-serif;text-align:center}
+.nd{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 8px;font-size:13px;text-align:center;width:100%;transition:all .25s}
+.nd.d{border-radius:50%/40%;background:var(--sun);color:#2b2200;border-color:#d49b00}
+.nd.on{background:var(--info);color:#fff;border-color:var(--info);scale:1.06}
+.row2{display:flex;gap:6px;width:100%}
+.ar{color:var(--mute);font-size:14px;line-height:1}
+.bulbs{display:flex;gap:clamp(8px,1.5vw,16px);flex-wrap:wrap;justify-content:center}
+.bulb{border:0;background:none;display:grid;justify-items:center;gap:4px;padding:0;width:68px}
+.bulb .gl2{width:56px;height:56px;border-radius:50%;background:var(--line);border:3px solid var(--line);transition:all .25s;display:grid;place-items:center;font:800 20px Unbounded,sans-serif;color:var(--mute)}
+.bulb.on .gl2{background:var(--sun);border-color:#f0a800;box-shadow:0 0 0 8px color-mix(in srgb,var(--sun) 30%,transparent),0 0 34px var(--sun);color:#5a3f00}
+.bulb small{font-weight:700;color:var(--mute)}
+.sum{font-size:18px;text-align:center}
+.sum b{color:var(--c);font-family:Unbounded,sans-serif}
+.divs{display:grid;gap:6px;font-size:18px;width:100%;max-width:360px}
+.divs div{display:flex;justify-content:space-between;background:var(--soft);border-radius:10px;padding:8px 14px;animation:pop .4s both}
+.divs div b{color:var(--c);font-family:Unbounded,sans-serif}
+@keyframes pop{from{opacity:0;translate:0 8px}}
+.pix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr)) auto;gap:3px;width:100%;max-width:380px;align-items:center}
+.pix button{aspect-ratio:1;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:0}
+.pix button.on{background:var(--ink)}
+.pix code{font:600 13px ui-monospace,monospace;color:var(--c);padding-left:8px}
+.wire{width:100%;max-width:420px}
+.quiz{grid-column:1/-1;max-width:860px;width:100%;margin:0 auto}
+.qbar{display:flex;gap:6px;margin-bottom:18px}
+.qbar i{flex:1;height:10px;border-radius:9px;background:var(--line)}
+.qbar i.ok{background:var(--ok)}.qbar i.bad{background:var(--bad)}.qbar i.cur{background:var(--c)}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);display:grid;gap:18px;justify-items:center}
+.qcard h3{font-size:clamp(19px,2vw,24px);text-align:center;max-width:30em}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:560px}
+.opts button{border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:16px;font:700 20px Rubik,sans-serif;min-height:60px}
+.opts button:hover{border-color:var(--c)}
+.opts button.ok{background:var(--okS);border-color:var(--ok)}
+.opts button.bad{background:var(--badS);border-color:var(--bad)}
+.fb{border-radius:16px;padding:14px 18px;width:100%;max-width:560px;font-size:16px}
+.fb.ok{background:var(--okS);border:2px solid var(--ok)}
+.fb.bad{background:var(--badS);border:2px solid var(--bad)}
+.fb b{display:block;font-family:Unbounded,sans-serif;font-size:15px;margin-bottom:4px}
+.res{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;align-items:start}
+.ring{background:var(--cS);border-radius:24px;padding:24px;display:grid;justify-items:center;gap:10px;text-align:center}
+.ring svg{width:180px;height:180px}
+.list{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.it .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--ok)}
+.it.x{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.it.x .n{background:var(--bad)}
+.it p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.it p b{color:var(--ink)}
+.it .why{background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:6px;color:var(--ink)}
+@media(max-width:900px){.lesson,.res{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.worlds{grid-template-columns:minmax(0,1fr)}.world .in{min-height:380px}.flows{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><b>i</b>Инфомат</a>
+  <nav><a href="#" id="nH">Басты бет</a><a href="#math" id="nM">Математика</a><a href="#info" id="nI">Информатика</a></nav>
+</div></header>
+
+<main id="home">
+  <div class="wrap">
+    <section class="hero">
+      <h1>Математика мен информатиканы ойнап үйрен</h1>
+      <p>5-7 сынып бағдарламасындағы тақырыптар қозғалатын суреттер, 3D фигуралар және ойын тапсырмалары арқылы түсіндіріледі. Пәнді таңда да, бірден баста.</p>
+    </section>
+    <section class="worlds">
+      <a class="world m" href="#math" id="wM" style="text-decoration:none"><div class="in">
+        <h2>Математика</h2>
+        <div class="tp"><span>Жай бөлшектер · 5 сынып</span><span>Координаталық жазықтық · 6 сынып</span></div>
+        <div class="stage">
+          <div class="plane">
+            <div class="cube spin" style="--s:58px;left:50px;top:170px;--z:70px"><i style="background:#ffc533;color:#7a4b00">½</i><i style="background:#ffd666;color:#7a4b00">¾</i><i style="background:#ffb800">⅓</i><i style="background:#ffb800">⅔</i><i style="background:#ffe08a"></i><i style="background:#e9a500"></i></div>
+            <svg class="bob" viewBox="0 0 120 120" style="position:absolute;left:150px;top:140px;width:120px;height:120px;transform:translateZ(20px)"><circle cx="60" cy="60" r="56" fill="#ffe2a8" stroke="#e9a24a" stroke-width="7"/><path d="M60 60 L60 4 A56 56 0 0 1 116 60 Z" fill="#fff" opacity=".25"/><path d="M60 60 L116 60 A56 56 0 0 1 60 116 Z" fill="#c9311f"/><path d="M60 60 L60 116 A56 56 0 0 1 4 60 Z" fill="#c9311f"/><circle cx="80" cy="82" r="6" fill="#7a1a10"/><circle cx="40" cy="80" r="6" fill="#7a1a10"/></svg>
+            <div style="position:absolute;left:209px;top:59px;width:22px;height:22px;border-radius:50%;background:#ffc533;box-shadow:0 0 0 6px rgba(255,197,51,.35);transform:translateZ(2px)"></div>
+          </div>
+        </div>
+        <span class="go">Сабақты бастау →</span>
+      </div></a>
+      <a class="world i" href="#info" id="wI" style="text-decoration:none"><div class="in">
+        <h2>Информатика</h2>
+        <div class="tp"><span>Алгоритм және робот · 5 сынып</span><span>Екілік код · 7 сынып</span></div>
+        <div class="stage">
+          <div class="plane">
+            <div class="cube spin" style="--s:58px;left:200px;top:150px;--z:70px"><i style="background:#ffc533;color:#4a3500">1</i><i style="background:#fff;color:#2338d6">0</i><i style="background:#ffd666;color:#4a3500">1</i><i style="background:#e8ecff;color:#2338d6">0</i><i style="background:#ffe08a"></i><i style="background:#c9d2ff"></i></div>
+            <div class="cube bob" style="--s:50px;left:60px;top:180px;transform:translateZ(25px)"><i style="background:#14162b"><svg viewBox="0 0 40 20" width="30"><rect x="4" y="5" width="9" height="9" rx="2" fill="#ffc533"/><rect x="27" y="5" width="9" height="9" rx="2" fill="#ffc533"/></svg></i><i style="background:#14162b"></i><i style="background:#262a4a"></i><i style="background:#262a4a"></i><i style="background:#3a3f66"></i><i style="background:#0a0b18"></i></div>
+            <div style="position:absolute;left:60px;top:60px;width:30px;height:120px;background:rgba(255,255,255,.28);border-radius:4px"></div>
+            <div style="position:absolute;left:120px;top:210px;width:120px;height:30px;background:rgba(255,197,51,.6);border-radius:4px"></div>
+          </div>
+        </div>
+        <span class="go">Сабақты бастау →</span>
+      </div></a>
+    </section>
+    <section class="how">
+      <div><svg viewBox="0 0 44 44"><rect x="4" y="8" width="36" height="28" rx="6" fill="var(--info)"/><path d="M14 30 L22 14 L30 30" stroke="#ffc533" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>1. Көріп түсін</h3><p>Әр тақырып қысқа қадамдарға бөлінген. Суретті басып, айналдырып, өзің тексеріп көр.</p></div>
+      <div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--math)"/><path d="M15 22 h14 M22 15 v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><h3>2. Ойнап шеш</h3><p>Соңында ойын тапсырмасы бар: роботты жүргіз, пиццаны боя, қазынаны тап.</p></div>
+      <div><svg viewBox="0 0 44 44"><rect x="6" y="6" width="32" height="32" rx="9" fill="var(--ok)"/><path d="M14 22 l6 6 l10 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>3. Нәтижеңді көр</h3><p>Бірден ұпайыңды, қай жерде қателескеніңді және дұрыс жауапты көресің.</p></div>
+    </section>
+  </div>
+  <footer><div class="wrap">Инфомат интерактив · 5-7 сынып · Алғашқы нұсқа</div></footer>
+</main>
+
+<main id="learn">
+  <div class="lhead"><div class="wrap"><span class="subj" id="subj">Математика</span><div class="tabs" id="tabs"></div></div></div>
+  <div class="wrap"><section class="lesson" id="lesson"></section></div>
+</main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+let timers=[];
+const every=(f,ms)=>{const t=setInterval(f,ms);timers.push(t);return t};
+const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
+const clearT=()=>{timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[]};
+const store={get(k){try{return JSON.parse(localStorage.getItem('infomat:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('infomat:'+k,JSON.stringify(v))}catch(e){}}};
+const fr=(a,b,sm)=>`<span class="frac${sm?' sm':''}"><span>${a}</span><span>${b}</span></span>`;
+const mn=n=>n<0?'−'+(-n):''+n;
+const pt=(x,y)=>`(${mn(x)}; ${mn(y)})`;
+const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+
+/* ---------- pizza ---------- */
+function pizza(n,on,size=260){
+  const c=size/2,r=c-10;let s=`<svg viewBox="0 0 ${size} ${size}" style="width:${size}px;max-width:100%"><circle cx="${c}" cy="${c}" r="${r+4}" fill="#e9a24a"/>`;
+  for(let i=0;i<n;i++){
+    const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2;
+    const x0=c+r*Math.cos(a0),y0=c+r*Math.sin(a0),x1=c+r*Math.cos(a1),y1=c+r*Math.sin(a1);
+    const d=n===1?`M${c-r},${c} a${r},${r} 0 1 0 ${2*r},0 a${r},${r} 0 1 0 ${-2*r},0`:`M${c},${c} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z`;
+    const am=(a0+a1)/2,px=c+r*.6*Math.cos(am),py=c+r*.6*Math.sin(am);
+    s+=`<g class="slice" data-i="${i}"><path d="${d}" fill="${on.has(i)?'#ff5b3a':'#ffe2a8'}" stroke="#e9a24a" stroke-width="3"/>${on.has(i)?`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${Math.max(5,r/n*.9).toFixed(1)}" fill="#a3200f"/>`:''}</g>`;
+  }
+  return s+'</svg>';
+}
+function pizzaWidget(el,n,onChange){
+  const on=new Set();
+  const draw=()=>{el.innerHTML=pizza(n,on);$$('.slice',el).forEach(g=>g.onclick=()=>{const i=+g.dataset.i;on.has(i)?on.delete(i):on.add(i);draw();onChange&&onChange(on.size)})};
+  draw();return{set(k){n=k;on.clear();draw()},count:()=>on.size};
+}
+const strip=(a,b)=>`<div class="strip">${Array.from({length:b},(_,i)=>`<i class="${i<a?'on':''}"></i>`).join('')}</div>`;
+
+/* ---------- coordinate plane ---------- */
+function plane(el,{R=6,onPick,marks=''}={}){
+  const S=440,u=S/(2*R+2),o=S/2,X=x=>o+x*u,Y=y=>o-y*u;
+  let g='';
+  for(let i=-R;i<=R;i++){g+=`<line class="gl" x1="${X(i)}" y1="${Y(-R)}" x2="${X(i)}" y2="${Y(R)}"/><line class="gl" x1="${X(-R)}" y1="${Y(i)}" x2="${X(R)}" y2="${Y(i)}"/>`;
+    if(i)g+=`<text class="tk" x="${X(i)}" y="${o+18}" text-anchor="middle">${mn(i)}</text><text class="tk" x="${o-8}" y="${Y(i)+4}" text-anchor="end">${mn(i)}</text>`}
+  g+=`<line class="ax" x1="${X(-R-.6)}" y1="${o}" x2="${X(R+.7)}" y2="${o}"/><line class="ax" x1="${o}" y1="${Y(-R-.6)}" x2="${o}" y2="${Y(R+.7)}"/><path d="M${X(R+.7)} ${o} l-10 -5 v10z M${o} ${Y(R+.7)} l-5 10 h10z" fill="var(--ink)"/><text x="${X(R+.6)}" y="${o-10}" font-weight="700" fill="var(--ink)">x</text><text x="${o+10}" y="${Y(R+.5)}" font-weight="700" fill="var(--ink)">y</text><text class="tk" x="${o-8}" y="${o+18}" text-anchor="end">0</text>`;
+  el.innerHTML=`<svg class="pl" viewBox="0 0 ${S} ${S}"><g id="bgL"></g>${g}<g id="mk">${marks}</g><g id="dyn"></g><rect class="hit" x="0" y="0" width="${S}" height="${S}"/></svg>`;
+  const svg=$('svg',el);
+  if(onPick)$('.hit',el).onclick=e=>{const b=svg.getBoundingClientRect();const sx=(e.clientX-b.left)/b.width*S,sy=(e.clientY-b.top)/b.height*S;const x=Math.round((sx-o)/u),y=Math.round((o-sy)/u);if(Math.abs(x)<=R&&Math.abs(y)<=R)onPick(x,y)};
+  else $('.hit',el).remove();
+  return{X,Y,u,o,R,dyn:$('#dyn',el),bg:$('#bgL',el),mk:$('#mk',el)};
+}
+const dot=(P,x,y,col='var(--math)',lab=true)=>`<g><line x1="${P.X(x)}" y1="${P.Y(y)}" x2="${P.X(x)}" y2="${P.o}" stroke="${col}" stroke-dasharray="5 5" stroke-width="2"/><line x1="${P.X(x)}" y1="${P.Y(y)}" x2="${P.o}" y2="${P.Y(y)}" stroke="${col}" stroke-dasharray="5 5" stroke-width="2"/><circle cx="${P.X(x)}" cy="${P.Y(y)}" r="10" fill="${col}" stroke="#fff" stroke-width="3"/>${lab?`<text x="${P.X(x)+14}" y="${P.Y(y)-12}" font-weight="700" font-size="17" fill="var(--ink)" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">${pt(x,y)}</text>`:''}</g>`;
+const star=(P,x,y)=>{const cx=P.X(x),cy=P.Y(y),r=14;let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)}return`<path d="${d}Z" fill="var(--sun)" stroke="#b47f00" stroke-width="2"/>`};
+const chest=(P,x,y,col='#b5651d')=>`<g transform="translate(${P.X(x)-13},${P.Y(y)-11})"><rect width="26" height="20" rx="3" fill="${col}" stroke="#5a2e05" stroke-width="2"/><rect y="0" width="26" height="8" rx="3" fill="#d98a35" stroke="#5a2e05" stroke-width="2"/><rect x="10" y="6" width="6" height="6" fill="#ffc533"/></g>`;
+
+/* ---------- robot ---------- */
+const ARW={R:'→',L:'←',U:'↑',D:'↓'},DXY={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]};
+function parseMap(rows){let s,g;const w=new Set();rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='S')s=[x,y];if(c==='G')g=[x,y];if(c==='#')w.add(x+','+y)}));return{W:rows[0].length,H:rows.length,s,g,w}}
+function robotGrid(el,m){
+  el.innerHTML=`<div class="grid" style="grid-template-columns:repeat(${m.W},minmax(0,1fr));max-width:${Math.min(440,m.W*66)}px">${Array.from({length:m.W*m.H},(_,i)=>{const x=i%m.W,y=Math.floor(i/m.W);return`<div class="cell${m.w.has(x+','+y)?' w':''}${m.g[0]===x&&m.g[1]===y?' g':''}" data-k="${x},${y}"></div>`}).join('')}</div>`;
+  const rob=document.createElement('div');rob.className='robot';
+  const put=(x,y)=>{const c=$(`[data-k="${x},${y}"]`,el);c&&c.appendChild(rob)};put(...m.s);
+  return{put,cell:(x,y)=>$(`[data-k="${x},${y}"]`,el),reset(){$$('.cell',el).forEach(c=>c.classList.remove('trail','crash'));put(...m.s)}};
+}
+function runRobot(m,G,prog,progEl,cb){
+  let [x,y]=m.s,i=0;G.reset();
+  const spans=$$('span',progEl);spans.forEach(s=>s.classList.remove('cur','err'));
+  const step=()=>{
+    spans.forEach(s=>s.classList.remove('cur'));
+    if(i>=prog.length){cb(x===m.g[0]&&y===m.g[1]?{ok:true}:{ok:false,why:'Бағдарлама бітті, бірақ робот жұлдызға жетпеді.',at:-1});return}
+    const [dx,dy]=DXY[prog[i]],nx=x+dx,ny=y+dy;spans[i]&&spans[i].classList.add('cur');
+    if(nx<0||ny<0||nx>=m.W||ny>=m.H||m.w.has(nx+','+ny)){spans[i]&&spans[i].classList.add('err');const c=G.cell(x,y);c&&c.classList.add('crash');cb({ok:false,why:`${i+1}-қадамда (${ARW[prog[i]]}) робот ${nx<0||ny<0||nx>=m.W||ny>=m.H?'алаңнан шығып кетті':'қабырғаға соғылды'}.`,at:i});return}
+    G.cell(x,y).classList.add('trail');x=nx;y=ny;G.put(x,y);i++;later(step,420);
+  };later(step,300);
+}
+
+/* ---------- bulbs ---------- */
+function bulbs(el,bits=5,onCh,show=true){
+  const w=Array.from({length:bits},(_,i)=>2**(bits-1-i)),on=new Array(bits).fill(0);
+  const draw=()=>{const v=on.reduce((s,b,i)=>s+b*w[i],0);
+    el.innerHTML=`<div class="bulbs">${w.map((x,i)=>`<button class="bulb${on[i]?' on':''}" data-i="${i}" aria-label="${x}"><span class="gl2">${on[i]}</span><small>${x}</small></button>`).join('')}</div>`+(show?`<div class="sum">${w.map((x,i)=>on[i]?`<b>${x}</b>`:'').filter(Boolean).join(' + ')||'0'} = <b style="font-size:28px">${v}</b><br><span style="color:var(--mute)">Екілік жазуы: <b>${on.join('')}</b></span></div>`:'');
+    $$('.bulb',el).forEach(b=>b.onclick=()=>{on[+b.dataset.i]^=1;draw();onCh&&onCh(v)});};
+  draw();return{val:()=>on.reduce((s,b,i)=>s+b*w[i],0),bits:()=>on.join('')};
+}
+
+/* ---------- order game ---------- */
+function orderGame(el,steps,onEnd){
+  let k=0,miss=0;const list=shuffle(steps);
+  el.innerHTML=`<div class="order">${list.map(s=>`<button>${s}</button>`).join('')}</div><div class="cap" id="oc">Қадамдарды дұрыс ретімен бас</div>`;
+  $$('.order button',el).forEach(b=>b.onclick=()=>{
+    if(b.textContent===steps[k]){b.classList.add('done');b.textContent=(k+1)+'. '+b.textContent;k++;if(k===steps.length){$('#oc',el).innerHTML='<b style="color:var(--ok)">Керемет! Алгоритм дайын.</b>';onEnd&&onEnd(miss)}}
+    else{miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}
+  });
+}
+
+/* ---------- task helpers ---------- */
+const choice=(q,opts,right,why,figHtml='')=>(el,done)=>{
+  el.innerHTML=`<h3>${q}</h3>${figHtml}<div class="opts">${opts.map(o=>`<button>${o}</button>`).join('')}</div>`;
+  $$('.opts button',el).forEach(b=>b.onclick=()=>{const ok=b.textContent===right;$$('.opts button',el).forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add('ok')});if(!ok)b.classList.add('bad');done({ok,q,you:b.textContent,right,why})});
+};
+const choiceF=(q,optsHtml,rightIdx,rightTxt,why,figHtml='',labels)=>(el,done)=>{
+  el.innerHTML=`<h3>${q}</h3>${figHtml}<div class="opts">${optsHtml.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`;
+  $$('.opts button',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===rightIdx;$$('.opts button',el).forEach(x=>{x.disabled=true;if(+x.dataset.i===rightIdx)x.classList.add('ok')});if(!ok)b.classList.add('bad');done({ok,q,you:labels[i],right:rightTxt,why})});
+};
+
+/* ---------- topics ---------- */
+const T={
+frac:{subj:'math',grade:'5 сынып',title:'Жай бөлшектер',steps:[
+ {k:'1-қадам',h:'Бөлшек дегеніміз не?',p:['Бір бүтін затты <b>тең бөліктерге</b> бөлгенде, оның бір немесе бірнеше бөлігін бөлшекпен жазамыз.','<b>Бөлімі</b> (сызықтың астында) бүтін неше тең бөлікке бөлінгенін көрсетеді. <b>Алымы</b> (сызықтың үстінде) неше бөлігі алынғанын көрсетеді.'],life:'Пиццаны 8 тең бөлікке бөліп, 3 бөлігін жедің. Сен пиццаның 3/8 бөлігін жедің.',
+  fig(el){let n=8;el.innerHTML=`<div id="pz"></div><div class="ctl"><button class="pm" id="mi">−</button><span>Бөліктер саны: <b id="nn">8</b></span><button class="pm" id="pl">+</button></div><div class="ctl" style="gap:22px"><span id="fv"></span><span class="cap" style="text-align:left">← алымы: боялған бөліктер<br>← бөлімі: барлық бөліктер</span></div><div class="cap">Бөліктерді басып боя</div>`;
+   const upd=k=>{$('#fv',el).innerHTML=fr(k,n)};const W=pizzaWidget($('#pz',el),n,upd);upd(0);
+   $('#mi',el).onclick=()=>{if(n>2){n--;$('#nn',el).textContent=n;W.set(n);upd(0)}};$('#pl',el).onclick=()=>{if(n<12){n++;$('#nn',el).textContent=n;W.set(n);upd(0)}};}},
+ {k:'2-қадам',h:'Бөлшектерді салыстыру',p:['Бөлімдері бірдей болса, <b>алымы үлкен</b> бөлшек үлкен: 3/5 > 2/5.','Алымдары бірдей болса, <b>бөлімі кіші</b> бөлшек үлкен: 1/3 > 1/6. Себебі бүтінді аз бөлікке бөлсек, әр бөлік үлкен болады.'],life:'Бір торт 3 досқа, екінші торт 6 досқа бөлінді. Бірінші топтағы әр дос үлкенірек кесек алады.',
+  fig(el){const f=[[2,5],[3,5]];const draw=()=>{const [a,b]=f[0],[c,d]=f[1],L=a*d,R=c*b,sg=L>R?'>':L<R?'<':'=';
+   el.innerHTML=`<div class="cmp">${[0,1].map(j=>`<div class="col">${fr(f[j][0],f[j][1])}<div class="ctl"><button class="pm" data-j="${j}" data-w="0" data-d="-1">−</button><small>алымы</small><button class="pm" data-j="${j}" data-w="0" data-d="1">+</button></div><div class="ctl"><button class="pm" data-j="${j}" data-w="1" data-d="-1">−</button><small>бөлімі</small><button class="pm" data-j="${j}" data-w="1" data-d="1">+</button></div></div>`).join(`<div class="sign">${sg}</div>`)}</div><div style="width:100%;display:grid;gap:10px">${strip(a,b)}${strip(c,d)}</div><div class="cap">Жолақтардың боялған ұзындығын салыстыр</div>`;
+   $$('.pm',el).forEach(bt=>bt.onclick=()=>{const j=+bt.dataset.j,w=+bt.dataset.w,dd=+bt.dataset.d;const v=f[j][w]+dd;if(w===1&&(v<1||v>12))return;if(w===0&&(v<0||v>f[j][1]))return;if(w===1&&f[j][0]>v)f[j][0]=v;f[j][w]=v;draw()})};draw();}},
+ {k:'3-қадам',h:'Тең бөлшектер',p:['Алымы мен бөлімін бір санға көбейтсек, бөлшектің мәні өзгермейді.','1/2 = 2/4 = 3/6 = 4/8. Жолақтарға қара: боялған бөліктің ұзындығы бірдей!'],life:'Жарты сағат = 30/60 сағат. Яғни 1/2 = 30/60.',
+  fig(el){const base=[[1,2],[1,3],[2,3],[3,4]];let bi=0,show=1;const draw=()=>{const [a,b]=base[bi];el.innerHTML=`<div style="width:100%;display:grid;gap:12px">${[1,2,3,4].map(k=>`<div style="display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;opacity:${k<=show?1:.15};transition:opacity .4s">${fr(a*k,b*k,1)}${strip(a*k,b*k)}</div>`).join('')}</div><button class="b s" id="nx">Басқа бөлшек</button>`;$('#nx',el).onclick=()=>{bi=(bi+1)%base.length;show=1;draw()}};draw();every(()=>{show=show%4+1;$$('[style*="opacity"]',el).forEach((r,i)=>r.style.opacity=i<show?1:.15)},900);}}
+],tasks:[
+ (el,done)=>{el.innerHTML=`<h3>Пиццаның 3/8 бөлігін боя</h3><div id="pz"></div><button class="b" id="ck">Тексеру</button>`;const W=pizzaWidget($('#pz',el),8);$('#ck',el).onclick=()=>{$('#ck',el).disabled=true;const c=W.count();done({ok:c===3,q:'Пиццаның 3/8 бөлігін боя',you:c+'/8 боялды',right:'3/8 (8 бөліктің 3-і)',why:'Бөлімі 8: пицца 8 бөлікке бөлінген. Алымы 3: соның 3-ін ғана бояу керек.'})}},
+ choice('Қай белгі дұрыс?  2/5 ... 3/5',['<','=','>'],'<','Бөлімдері бірдей, сондықтан алымы кіші бөлшек кіші: 2 < 3.',`<div style="width:100%;max-width:420px;display:grid;gap:8px">${strip(2,5)}${strip(3,5)}</div>`),
+ choice('Қай белгі дұрыс?  1/3 ... 1/6',['<','=','>'],'>','Алымдары бірдей. Бөлімі кіші бөлшек үлкен: 3 бөлікке бөлсең, әр кесек үлкенірек.'),
+ choice('Қай бөлшек 1/2-ге тең?',['2/3','3/6','2/5','4/6'],'3/6','3/6 бөлшегінің алымы мен бөлімін 3-ке бөлсек, 1/2 шығады.'),
+ choice('Тортты 8 тең бөлікке бөлді. Айгерім 3 бөлігін жеді. Торттың қандай бөлігі қалды?',['3/8','5/8','8/3','1/2'],'5/8','Барлығы 8 бөлік, 3-і жегілді: 8 − 3 = 5. Қалғаны 5/8.',pizza(8,new Set([3,4,5,6,7]),180)),
+ choice('Сабақ 40 минут. Оның 1/4 бөлігі тестке берілді. Тест неше минут?',['4 минут','10 минут','20 минут','25 минут'],'10 минут','1/4 деген 4 тең бөліктің бірі: 40 : 4 = 10 минут.')
+]},
+coord:{subj:'math',grade:'6 сынып',title:'Координаталық жазықтық',steps:[
+ {k:'1-қадам',h:'Нүктенің мекенжайы',p:['Координаталық жазықтықта екі сан осі бар: көлденең <b>x осі</b> және тік <b>y осі</b>. Олар 0 нүктесінде қиылысады.','Әр нүктенің мекенжайы екі саннан тұрады: <b>(x; y)</b>. Алдымен оңға немесе солға (x), содан кейін жоғары немесе төмен (y) жүреміз.'],life:'Карта қолданбасы да орныңды екі санмен табады: ендік пен бойлық.',
+  fig(el){let cx=3,cy=2;const P=plane(el,{onPick:(x,y)=>{cx=x;cy=y;draw()}});const draw=()=>{P.dyn.innerHTML=dot(P,cx,cy)};draw();el.insertAdjacentHTML('beforeend','<div class="cap">Торды кез келген жерден бас: нүкте сол жерге секіреді</div>');}},
+ {k:'2-қадам',h:'Өмірдегі координаталар',p:['Кинотеатрдағы билетте <b>қатар</b> мен <b>орын</b> жазылады. Бұл да координата: бір сан көлденең, екіншісі тік бағытты көрсетеді.','Шахмат тақтасындағы e4 жүрісі де, Excel кестесіндегі B3 ұяшығы да осылай табылады.'],life:'Кинотеатрдағы орныңды тез табу үшін алдымен қатарды, содан кейін орынды іздейсің.',
+  fig(el){let r=3,s=5;const draw=()=>{el.innerHTML=`<div class="screen"></div><div class="cap">Экран</div><div class="seats">${Array.from({length:6},(_,yy)=>`<b>${yy+1}</b>`+Array.from({length:8},(_,xx)=>`<button class="seat${yy+1===r&&xx+1===s?' on':''}" data-r="${yy+1}" data-s="${xx+1}" aria-label="${yy+1} қатар ${xx+1} орын"></button>`).join('')).join('')}<b></b>${Array.from({length:8},(_,i)=>`<b>${i+1}</b>`).join('')}</div><div class="ticket">Билет: ${r}-қатар, ${s}-орын</div><div class="cap">Орындықты басып, билетіңді ал</div>`;$$('.seat',el).forEach(b=>b.onclick=()=>{r=+b.dataset.r;s=+b.dataset.s;draw()})};draw();}},
+ {k:'3-қадам',h:'Төрт ширек',p:['Екі ось жазықтықты төрт бөлікке бөледі. Оларды <b>ширектер</b> деп атайды: I, II, III, IV.','Ширекті таңбалардан білуге болады: I (+; +), II (−; +), III (−; −), IV (+; −).'],life:'Жылу картасында 0-ден жоғары температура плюспен, төмен температура минуспен көрсетіледі. Мұнда да солай.',
+  fig(el){const P=plane(el,{});const q=[['I','+; +',1,1,'#ffc533'],['II','−; +',-1,1,'#7ad3ff'],['III','−; −',-1,-1,'#b8a6ff'],['IV','+; −',1,-1,'#7be0a8']];
+   P.bg.innerHTML=q.map(([n,s,sx,sy,c])=>`<rect x="${sx>0?P.o:P.X(-P.R)}" y="${sy>0?P.Y(P.R):P.o}" width="${P.R*P.u}" height="${P.R*P.u}" fill="${c}" opacity=".28"/><text x="${P.X(sx*4)}" y="${P.Y(sy*4)}" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="34" fill="var(--ink)" opacity=".75">${n}</text><text x="${P.X(sx*4)}" y="${P.Y(sy*4)+26}" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">(${s})</text>`).join('');
+   const path=[[2,5],[-3,2],[-5,-2],[3,-4],[5,1]];let i=0;const go=()=>{const [x,y]=path[i%path.length];P.dyn.innerHTML=dot(P,x,y,'var(--math)');i++};go();every(go,1600);}}
+],tasks:[
+ ...[[3,-2],[-4,1],[0,5]].map(([tx,ty])=>(el,done)=>{const q=`Қазына сандығын ${pt(tx,ty)} нүктесіне қой`;el.innerHTML=`<h3>${q}</h3><div id="pp" style="width:100%;display:grid;justify-items:center"></div><div class="cap">Торды басып, сандықты орналастыр</div>`;let fin=false;const P=plane($('#pp',el),{onPick:(x,y)=>{if(fin)return;fin=true;const ok=x===tx&&y===ty;P.dyn.innerHTML=(ok?'':dot(P,tx,ty,'var(--ok)',true))+chest(P,x,y,ok?'#13a764':'#e8344d');done({ok,q,you:pt(x,y),right:pt(tx,ty),why:`Алдымен x осі бойынша ${tx===0?'орнында қаламыз':tx>0?tx+' бірлік оңға':(-tx)+' бірлік солға'}, содан кейін y бойынша ${ty>0?ty+' бірлік жоғары':(-ty)+' бірлік төмен'} жүреміз.`})}})}),
+ (el,done)=>{const P0={X:0};const q='Жұлдыз қай нүктеде тұр?';el.innerHTML=`<h3>${q}</h3><div id="pp" style="width:100%;max-width:340px"></div><div class="opts"></div>`;const P=plane($('#pp',el),{});P.dyn.innerHTML=star(P,-2,-3);const opts=[[-2,-3],[-3,-2],[2,3],[-2,3]];const right=pt(-2,-3);const o=$('.opts',el);o.innerHTML=opts.map(([x,y])=>`<button>${pt(x,y)}</button>`).join('');$$('button',o).forEach(b=>b.onclick=()=>{const ok=b.textContent===right;$$('button',o).forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add('ok')});if(!ok)b.classList.add('bad');done({ok,q,you:b.textContent,right,why:'Жұлдыздан x осіне түсіп −2 табамыз, y осіне қарап −3 табамыз. Бірінші x, содан кейін y жазылады.'})});},
+ choice('(−5; 4) нүктесі қай ширекте жатыр?',['I','II','III','IV'],'II','x теріс (−5), y оң (4). Таңбалар (−; +) болса, бұл II ширек.'),
+ choice('Картада мектеп (2; 1) нүктесінде, үй (2; 5) нүктесінде. Үйден мектепке дейін неше шаршы жүру керек?',['3','4','5','7'],'4','x бірдей (2), тек y өзгереді: 5 − 1 = 4 шаршы.')
+]},
+alg:{subj:'info',grade:'5 сынып',title:'Алгоритм және робот',steps:[
+ {k:'1-қадам',h:'Алгоритм дегеніміз не?',p:['<b>Алгоритм</b> дегеніміз мақсатқа жету үшін орындалатын қадамдардың нақты реті.','Қадамдардың орнын ауыстырсақ, нәтиже шықпай қалуы мүмкін. Шайды су қайнамай тұрып құйып көрші!'],life:'Тағам рецепті, үйге жету жолы, телефонды қосу нұсқаулығы: бәрі алгоритм.',
+  fig(el){orderGame(el,['Шәйнекке су құю','Шәйнекті қайнату','Кесеге шай салу','Кесеге ыстық су құю','Шайды ішу'])}},
+ {k:'2-қадам',h:'Атқарушы: робот',p:['Алгоритмді орындайтын адамды немесе құрылғыны <b>атқарушы</b> дейміз. Біздің атқарушы — робот.','Робот тек 4 команданы біледі: <b>→ оңға, ← солға, ↑ жоғары, ↓ төмен</b>. Әр команда роботты бір шаршыға жылжытады.'],life:'Робот-шаңсорғыш та бөлмені командалар тізімі бойынша аралайды.',
+  fig(el){const m=parseMap(['S..#.','.#...','...#G']);const prog=['R','R','D','R','R','D'];el.innerHTML='<div id="g" style="width:100%;display:grid;justify-items:center"></div><div class="prog" id="pr"></div><button class="b" id="go">Іске қосу</button><div class="cap" id="st">Бағдарламаны іске қосып, роботтың жүрісін бақыла</div>';const G=robotGrid($('#g',el),m);$('#pr',el).innerHTML=prog.map(c=>`<span>${ARW[c]}</span>`).join('');$('#go',el).onclick=()=>{$('#go',el).disabled=true;runRobot(m,G,prog,$('#pr',el),r=>{$('#st',el).innerHTML=r.ok?'<b style="color:var(--ok)">Робот жұлдызға жетті!</b>':r.why;$('#go',el).disabled=false})};}},
+ {k:'3-қадам',h:'Алгоритмнің түрлері',p:['<b>Сызықтық:</b> қадамдар бірінен соң бірі орындалады.','<b>Тармақталған:</b> шартқа қарай жол таңдалады (егер... әйтпесе...).','<b>Циклдік:</b> бір әрекет бірнеше рет қайталанады.'],life:'Бағдаршам: егер жасыл болса, өтесің, әйтпесе күтесің. Бұл тармақталған алгоритм.',
+  fig(el){el.innerHTML=`<div class="flows"><div class="flow" id="f1"><h4>Сызықтық</h4><div class="nd">Оян</div><div class="ar">↓</div><div class="nd">Жуын</div><div class="ar">↓</div><div class="nd">Таңғы ас</div><div class="ar">↓</div><div class="nd">Мектепке бар</div></div><div class="flow" id="f2"><h4>Тармақталған</h4><div class="nd">Бағдаршамға кел</div><div class="ar">↓</div><div class="nd d">Жасыл ма?</div><div class="row2"><div class="nd">Иә: өт</div><div class="nd">Жоқ: күт</div></div><div class="ar">↓</div><div class="nd">Жолды кесіп өт</div></div><div class="flow" id="f3"><h4>Циклдік</h4><div class="nd">Бастау</div><div class="ar">↓</div><div class="nd">Бір рет секір</div><div class="ar">↓</div><div class="nd d">10 рет болды ма?</div><div class="ar" id="cnt">↺ 0</div><div class="nd">Тоқта</div></div></div><div class="cap">Көк шаршы қазір орындалып жатқан қадамды көрсетеді</div>`;
+   const A=id=>$$('#'+id+' .nd',el);const s1=A('f1'),s2=A('f2'),s3=A('f3');let t=0,br=0,lp=0;
+   every(()=>{[...s1,...s2,...s3].forEach(n=>n.classList.remove('on'));s1[t%4].classList.add('on');
+    const p2=br%2?[0,1,3,4]:[0,1,2,4];s2[p2[t%4]].classList.add('on');if(t%4===3)br++;
+    const seq=[0,1,2,1,2,1,2,3];s3[seq[t%8]].classList.add('on');if(seq[t%8]===1)lp++;$('#cnt',el).textContent='↺ '+((lp-1)%10+1);t++},800);}}
+],tasks:[
+ ...[{q:'Роботты жұлдызға жеткіз',m:['S..#','##.#','G...']},{q:'Қиынырақ жол: роботты жұлдызға жеткіз',m:['S..#.G','##.#..','.....#']}].map(L=>(el,done)=>{
+  const m=parseMap(L.m);const prog=[];el.innerHTML=`<h3>${L.q}</h3><div id="g" style="width:100%;display:grid;justify-items:center"></div><div class="prog" id="pr"></div><div class="pal"><button data-c="L">←</button><button data-c="U">↑</button><button data-c="D">↓</button><button data-c="R">→</button><button class="x" id="un">Өшіру</button><button class="x" id="cl">Тазалау</button></div><button class="b" id="go" disabled>Іске қосу</button>`;
+  const G=robotGrid($('#g',el),m);const pr=$('#pr',el);const draw=()=>{pr.innerHTML=prog.length?prog.map(c=>`<span>${ARW[c]}</span>`).join(''):'<span class="ph">Командаларды бас: бағдарлама осында жиналады</span>';$('#go',el).disabled=!prog.length};draw();
+  $$('.pal [data-c]',el).forEach(b=>b.onclick=()=>{if(prog.length<16){prog.push(b.dataset.c);draw()}});$('#un',el).onclick=()=>{prog.pop();draw()};$('#cl',el).onclick=()=>{prog.length=0;draw()};
+  $('#go',el).onclick=()=>{$$('.pal button,#go',el).forEach(b=>b.disabled=true);runRobot(m,G,prog,pr,r=>done({ok:r.ok,q:L.q,you:prog.map(c=>ARW[c]).join(' '),right:r.ok?prog.map(c=>ARW[c]).join(' '):sol(m),why:r.ok?'':r.why}))};}),
+ (el,done)=>{const st=['Оян','Бет-қолыңды жу','Киін','Таңғы ас іш','Мектепке бар'];el.innerHTML='<h3>Таңғы алгоритмді дұрыс ретке қой</h3><div id="og" style="width:100%;display:grid;justify-items:center;gap:10px"></div>';orderGame($('#og',el),st,miss=>done({ok:miss===0,q:'Таңғы алгоритмді дұрыс ретке қой',you:miss?miss+' рет қате басылды':'Бірден дұрыс',right:st.join(' → '),why:'Алгоритмде әр қадамның өз орны бар: алдымен оянамыз, соңында мектепке барамыз.'}))},
+ choice('«Егер жаңбыр жауса, қолшатыр ал, әйтпесе кепка ки». Бұл қай алгоритм?',['Сызықтық','Тармақталған','Циклдік'],'Тармақталған','«Егер... әйтпесе...» шарты бар, жол шартқа қарай екіге бөлінеді.'),
+ choice('«Есікті 3 рет қақ». Бұл қай алгоритм?',['Сызықтық','Тармақталған','Циклдік'],'Циклдік','Бір әрекет (қағу) бірнеше рет қайталанады, сондықтан циклдік.')
+]},
+bin:{subj:'info',grade:'7 сынып',title:'Екілік код',steps:[
+ {k:'1-қадам',h:'Компьютер неге 0 мен 1-ді түсінеді?',p:['Компьютердің ішінде миллиардтаған кішкентай ажыратқыш бар. Әрқайсысының тек екі күйі болады: ток <b>бар (1)</b> немесе <b>жоқ (0)</b>.','Бір ажыратқыштың күйі, яғни бір 0 немесе 1, <b>бит</b> деп аталады. 8 бит = 1 <b>байт</b>.'],life:'Бөлмедегі шамды қосу (1) және сөндіру (0) — ең қарапайым бит.',
+  fig(el){let on=1;const draw=()=>{el.innerHTML=`<svg class="wire" viewBox="0 0 420 220"><path d="M40 160 H170 M250 160 H380 V60 H300" stroke="var(--line)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M40 160 V60 H230" stroke="var(--line)" stroke-width="10" fill="none" stroke-linecap="round"/>${on?`<path d="M40 160 V60 H230 M250 160 H380 V60 H300 M40 160 H170" stroke="var(--sun)" stroke-width="5" fill="none" stroke-dasharray="6 14" style="animation:flow .8s linear infinite"/>`:''}<rect x="20" y="140" width="40" height="40" rx="8" fill="var(--ink)"/><text x="40" y="166" text-anchor="middle" fill="var(--bg)" font-weight="700">+</text><g id="sw" style="cursor:pointer"><rect x="160" y="140" width="100" height="40" rx="20" fill="${on?'var(--ok)':'var(--line)'}"/><circle cx="${on?240:180}" cy="160" r="16" fill="#fff"/></g><circle cx="265" cy="60" r="34" fill="${on?'var(--sun)':'var(--soft)'}" stroke="${on?'#f0a800':'var(--line)'}" stroke-width="5"/>${on?'<circle cx="265" cy="60" r="54" fill="var(--sun)" opacity=".25"/>':''}<text x="265" y="70" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="30" fill="${on?'#5a3f00':'var(--mute)'}">${on}</text></svg><div class="big">${on?'1 = ток бар':'0 = ток жоқ'}</div><div class="cap">Ажыратқышты бас</div>`;$('#sw',el).onclick=()=>{on^=1;draw()}};draw();}},
+ {k:'2-қадам',h:'Екілік сандарды оқу',p:['Ондық жүйеде разрядтар 1, 10, 100... Екілік жүйеде әр разряд екі есе өседі: <b>1, 2, 4, 8, 16</b>.','Жанып тұрған шамдардың сандарын қоссақ, санның ондық мәні шығады. Мысалы: 1011₂ = 8 + 2 + 1 = 11.'],life:'Саусақпен санағанда 10-ға дейін ғана санайсың. Екілік әдіспен бір қолдың 5 саусағымен 31-ге дейін санауға болады!',
+  fig(el){bulbs(el,5);el.insertAdjacentHTML('beforeend','<div class="cap">Шамдарды басып, сан құрастыр</div>')}},
+ {k:'3-қадам',h:'Ондық саннан екілік кодқа',p:['Санды 2-ге қалдық 0 болғанша бөле береміз. Әр бөлудің <b>қалдығын</b> жазамыз.','Қалдықтарды <b>төменнен жоғары</b> қарай оқысақ, екілік код шығады.'],life:'Осы әдіспен компьютер сен терген кез келген санды өз тіліне аударады.',
+  fig(el){let n=13;const draw=()=>{let x=n,rows=[],bits='';while(x>0){rows.push([x,Math.floor(x/2),x%2]);bits=(x%2)+bits;x=Math.floor(x/2)}
+   el.innerHTML=`<div class="ctl"><button class="pm" id="mi">−</button><span class="big" style="min-width:2.2em;text-align:center">${n}</span><button class="pm" id="pl">+</button></div><div class="divs">${rows.map((r,i)=>`<div style="animation-delay:${i*.25}s"><span>${r[0]} : 2 = ${r[1]}</span><span>қалдық <b>${r[2]}</b></span></div>`).join('')}</div><div class="sum" style="animation:pop .4s ${rows.length*.25}s both">Төменнен жоғары оқимыз: <b style="font-size:26px">${bits}</b>₂</div>`;
+   $('#mi',el).onclick=()=>{if(n>1){n--;draw()}};$('#pl',el).onclick=()=>{if(n<63){n++;draw()}}};draw();}},
+ {k:'4-қадам',h:'Сурет те 0 мен 1-ден тұрады',p:['Экрандағы сурет кішкентай нүктелерден, <b>пиксельдерден</b> тұрады.','Ақ-қара суретте әр пиксель бір бит: 1 — қара, 0 — ақ. Әр қатар бір байт болып сақталады.'],life:'Телефоныңдағы әр фото миллиондаған пиксельдің кодынан тұрады.',
+  fig(el){const heart=['00000000','01100110','11111111','11111111','01111110','00111100','00011000','00000000'];const g=heart.map(r=>[...r].map(Number));const draw=()=>{el.innerHTML=`<div class="pix">${g.map((r,y)=>r.map((v,x)=>`<button class="${v?'on':''}" data-x="${x}" data-y="${y}" aria-label="пиксель"></button>`).join('')+`<code>${r.join('')}</code>`).join('')}</div><div class="cap">Пиксельдерді басып, өз суретіңді сал. Оң жақта коды өзгереді</div>`;$$('.pix button',el).forEach(b=>b.onclick=()=>{g[+b.dataset.y][+b.dataset.x]^=1;draw()})};draw();}}
+],tasks:[
+ ...[13,22].map(N=>(el,done)=>{const q=`Шамдарды жағып, ${N} санын құрастыр`;el.innerHTML=`<h3>${q}</h3><div id="bb" style="display:grid;gap:12px;justify-items:center"></div><button class="b" id="ck">Тексеру</button>`;const B=bulbs($('#bb',el),5,null,false);$('#ck',el).onclick=()=>{$('#ck',el).disabled=true;$$('.bulb',el).forEach(b=>b.disabled=true);const v=B.val();const r=N.toString(2).padStart(5,'0');done({ok:v===N,q,you:`${B.bits()} = ${v}`,right:`${r} = ${N}`,why:`${N} = ${[16,8,4,2,1].filter((w,i)=>r[i]==='1').join(' + ')}. Тек осы шамдар жануы керек.`})}}),
+ choice('1010₂ екілік саны ондық жүйеде нешеге тең?',['5','8','10','12'],'10','Разрядтар: 8, 4, 2, 1. 1010 → 8 + 2 = 10.'),
+ choice('7 саны екілік кодта қалай жазылады?',['101','110','111','1110'],'111','7 = 4 + 2 + 1, үш шам да жанады: 111.'),
+ choice('Бір бит неше түрлі мән қабылдай алады?',['1','2','8','10'],'2','Бит тек 0 немесе 1 бола алады, яғни 2 мән.'),
+ choice('Суретте 1 — қара, 0 — ақ пиксель. 10011001 қатарында неше қара пиксель бар?',['3','4','5','8'],'4','Бірлерді санаймыз: 1, 0, 0, 1, 1, 0, 0, 1 → төрт бірлік.',`<div class="pix" style="max-width:300px">${'10011001'.split('').map(v=>`<button class="${v==='1'?'on':''}" disabled></button>`).join('')}<code>10011001</code></div>`)
+]}
+};
+const SUBJ={math:{name:'Математика',topics:['frac','coord'],c:'var(--math)',cS:'var(--mathS)'},info:{name:'Информатика',topics:['alg','bin'],c:'var(--info)',cS:'var(--infoS)'}};
+
+/* shortest path for robot hints */
+function sol(m){const q=[[m.s[0],m.s[1],'']],seen=new Set([m.s+'']);while(q.length){const [x,y,p]=q.shift();if(x===m.g[0]&&y===m.g[1])return [...p].map(c=>ARW[c]).join(' ');for(const c of 'RDLU'){const [dx,dy]=DXY[c],nx=x+dx,ny=y+dy,k=nx+','+ny;if(nx<0||ny<0||nx>=m.W||ny>=m.H||m.w.has(k)||seen.has(k))continue;seen.add(k);q.push([nx,ny,p+c])}}return ''}
+
+/* ---------- views ---------- */
+const L=$('#lesson');
+let cur=null;
+function setSubj(s){const S=SUBJ[s];document.documentElement.style.setProperty('--c',S.c);document.documentElement.style.setProperty('--cS',S.cS);}
+function tabs(id){const t=T[id],S=SUBJ[t.subj];$('#subj').textContent=S.name;$('#tabs').innerHTML=S.topics.map(k=>{const b=store.get('best:'+k);return`<button class="tab${k===id?' on':''}" data-k="${k}">${T[k].title}<small>${T[k].grade}${b?` · <em>Үздік: ${b[0]}/${b[1]}</em>`:''}</small></button>`}).join('');$$('.tab').forEach(b=>b.onclick=()=>{location.hash=b.dataset.k})}
+function step(id,i){
+  clearT();const t=T[id],s=t.steps[i],last=i===t.steps.length-1;
+  L.innerHTML=`<div class="txt"><span class="k">${t.grade} · ${t.title} · ${s.k}</span><h2>${s.h}</h2>${s.p.map(x=>`<p>${x}</p>`).join('')}<div class="life"><b>Өмірде</b>${s.life}</div><div class="dots">${t.steps.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="btns">${i?'<button class="b g" id="bk">← Артқа</button>':''}${last?'<button class="b s" id="nx">Тапсырмаға өту →</button>':'<button class="b" id="nx">Келесі қадам →</button>'}</div></div><div class="fig" id="fg"></div>`;
+  s.fig($('#fg'));
+  if(i)$('#bk').onclick=()=>step(id,i-1);
+  $('#nx').onclick=()=>last?quiz(id):step(id,i+1);
+  window.scrollTo({top:0});
+}
+function quiz(id){
+  clearT();const t=T[id],res=[];let k=0;
+  const draw=()=>{
+    L.innerHTML=`<div class="quiz"><div class="txt"><span class="k">${t.title} · Тапсырма ${k+1} / ${t.tasks.length}</span></div><div class="qbar">${t.tasks.map((_,j)=>`<i class="${j<res.length?(res[j].ok?'ok':'bad'):j===k?'cur':''}"></i>`).join('')}</div><div class="qcard" id="qc"></div></div>`;
+    const qc=$('#qc');
+    t.tasks[k](qc,r=>{res.push(r);$$('.qbar i')[k].className=r.ok?'ok':'bad';
+      qc.insertAdjacentHTML('beforeend',`<div class="fb ${r.ok?'ok':'bad'}"><b>${r.ok?'Дұрыс! Жарайсың!':'Қате болды'}</b>${r.ok?'':`Дұрыс жауап: <b style="display:inline;font-family:inherit">${r.right}</b><br>`}${r.why||''}</div><button class="b" id="qn">${k===t.tasks.length-1?'Нәтижені көру':'Келесі тапсырма →'}</button>`);
+      $('#qn').onclick=()=>{k++;k<t.tasks.length?draw():result(id,res)};$('#qn').focus();});
+    window.scrollTo({top:0});
+  };draw();
+}
+function result(id,res){
+  clearT();const t=T[id],n=res.filter(r=>r.ok).length,N=res.length,p=n/N,S=SUBJ[t.subj];
+  const b=store.get('best:'+id);if(!b||n>b[0])store.set('best:'+id,[n,N]);tabs(id);
+  const msg=p===1?'Тамаша! Барлығы дұрыс!':p>=.7?'Жақсы нәтиже! Аздап қана қалды.':p>=.4?'Жаман емес. Қателерді қарап, қайта байқап көр.':'Сабақты қайта қарап шық, сосын тағы көр.';
+  const other=S.topics.find(x=>x!==id),C=2*Math.PI*70;
+  L.innerHTML=`<div class="quiz res"><div class="ring"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" fill="none" stroke="var(--line)" stroke-width="18"/><circle cx="90" cy="90" r="70" fill="none" stroke="${p>=.7?'var(--ok)':p>=.4?'var(--sun)':'var(--bad)'}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 90 90)" style="transition:stroke-dasharray 1s"/><text x="90" y="100" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="34" fill="var(--ink)">${n}/${N}</text></svg><h2 style="font-size:22px">${msg}</h2><p style="margin:0;color:var(--mute)">${t.title}: ${N} тапсырманың ${n}-і дұрыс орындалды.</p><div class="btns" style="justify-content:center"><button class="b" id="ag">Қайта тапсыру</button><button class="b g" id="rd">Сабақты қайта оқу</button><button class="b s" id="ot">Келесі тақырып: ${T[other].title}</button></div></div><div><h3 style="font-size:20px;margin-bottom:12px">Жауаптарыңды тексер</h3><div class="list">${res.map((r,i)=>`<div class="it${r.ok?'':' x'}"><span class="n">${r.ok?'✓':'✗'}</span><div><b>${i+1}. ${r.q}</b><p>Сенің жауабың: <b>${r.you}</b>${r.ok?'':` · Дұрысы: <b>${r.right}</b>`}</p>${r.ok?'':`<div class="why">${r.why}</div>`}</div></div>`).join('')}</div></div></div>`;
+  $('#ag').onclick=()=>quiz(id);$('#rd').onclick=()=>step(id,0);$('#ot').onclick=()=>{location.hash=other};
+  window.scrollTo({top:0});
+}
+function route(){
+  clearT();let h=location.hash.slice(1);
+  if(SUBJ[h])h=SUBJ[h].topics[0];
+  $$('nav a').forEach(a=>a.classList.remove('on'));
+  if(!T[h]){document.body.classList.remove('l');$('#nH').classList.add('on');window.scrollTo({top:0});return}
+  document.body.classList.add('l');cur=h;setSubj(T[h].subj);$(T[h].subj==='math'?'#nM':'#nI').classList.add('on');tabs(h);step(h,0);
+}
+window.addEventListener('hashchange',route);
+/* 3D tilt */
+$$('.world').forEach(w=>{const inr=$('.in',w);w.addEventListener('mousemove',e=>{const b=w.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;inr.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg)`});w.addEventListener('mouseleave',()=>inr.style.transform='')});
+const st=document.createElement('style');st.textContent='@keyframes flow{to{stroke-dashoffset:-40}}';document.head.appendChild(st);
+route();
+}
+</script>
+</body>
+</html>
