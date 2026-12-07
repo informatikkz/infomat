@@ -2,7 +2,6 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Инфомат интерактив</title>
 <meta name="claude:search" content="Интерактивті оқу сайты 5-7 сынып оқушыларына: математика және информатика. Жай бөлшектер, координаталық жазықтық, алгоритм және екілік код тақырыптары анимациялар, 3D карточкалар және ойын тапсырмалары арқылы түсіндіріледі. Тапсырмадан кейін оқушы нәтижесін және қателерін бірден көреді.">
@@ -13,11 +12,20 @@
    IDEA   a toy lab: two glowing 3D "worlds" (math coral, informatics blue) on a white desk
    PICTURE home: two tilting 3D cards with CSS-3D scenes; lessons: a large live figure beside short text
    COLOUR white ground, ink #14162b, coral #ff5b3a, electric blue #3557ff, sun #ffc533
-   TYPE   Montserrat only (full Kazakh Cyrillic), dark ground in every mode
+   TYPE   Montserrat only (full Kazakh Cyrillic); day/night toggle in header
    LAYOUT laptop: header, title row, two cards side by side; lesson: text left 40%, figure right 60%; phone: stacked */
-:root{color-scheme:dark;--bg:light-dark(#ffffff,#0e1124);--ink:light-dark(#14162b,#eef0ff);--mute:light-dark(#5b5f7d,#a8acd0);--soft:light-dark(#f4f6ff,#171b36);--line:light-dark(#e2e5f4,#2a2f57);--card:light-dark(#ffffff,#141831);--math:#ff5b3a;--mathS:light-dark(#fff1ec,#33190f);--info:#3557ff;--infoS:light-dark(#eef1ff,#18204d);--sun:#ffc533;--ok:#13a764;--okS:light-dark(#e6f8ef,#0f2c20);--bad:#e8344d;--badS:light-dark(#fdecef,#341219);--c:var(--info);--cS:var(--infoS)}
-:root[data-theme=light]{color-scheme:dark}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0e1124);--ink:light-dark(#14162b,#eef0ff);--mute:light-dark(#5b5f7d,#a8acd0);--soft:light-dark(#f4f6ff,#171b36);--line:light-dark(#e2e5f4,#2a2f57);--card:light-dark(#ffffff,#141831);--math:#ff5b3a;--mathS:light-dark(#fff1ec,#33190f);--info:#3557ff;--infoS:light-dark(#eef1ff,#18204d);--sun:#ffc533;--ok:#13a764;--okS:light-dark(#e6f8ef,#0f2c20);--bad:#e8344d;--badS:light-dark(#fdecef,#341219);--c:var(--info);--cS:var(--infoS)}
+:root[data-mode=dark]{color-scheme:dark}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+.mode{margin-left:6px;position:relative;width:76px;height:40px;border-radius:999px;border:2px solid var(--line);background:linear-gradient(180deg,#8fd3ff,#ffe7a3);padding:0;overflow:hidden;transition:background .5s}
+:root[data-mode=dark] .mode{background:linear-gradient(180deg,#0b1030,#2a2f6b)}
+.mode .kn{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:#ffc533;box-shadow:0 0 12px #ffc533;transition:transform .6s cubic-bezier(.5,1.6,.4,1),background .5s,box-shadow .5s}
+:root[data-mode=dark] .mode .kn{transform:translateX(36px) rotate(320deg);background:#e9ecff;box-shadow:inset -8px -3px 0 #b9c0ff,0 0 12px #9aa6ff}
+.mode .st{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;transition:opacity .5s,transform .6s;transform:translateY(8px)}
+:root[data-mode=dark] .mode .st{opacity:1;transform:none}
+.mode .cl{position:absolute;right:8px;top:14px;width:22px;height:9px;border-radius:9px;background:#fff;transition:transform .6s,opacity .4s}
+:root[data-mode=dark] .mode .cl{transform:translateY(-30px);opacity:0}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -197,7 +205,7 @@ svg text{font-family:Montserrat,sans-serif}
 .it p{margin:2px 0 0;font-size:15px;color:var(--mute)}
 .it p b{color:var(--ink)}
 .it .why{background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:6px;color:var(--ink)}
-.subj,.txt .k,.big,.frac,.sum b,.divs div b{color:color-mix(in srgb,var(--c) 62%,#fff)}
+:root[data-mode=dark] :is(.subj,.txt .k,.big,.frac,.sum b,.divs div b){color:color-mix(in srgb,var(--c) 62%,#fff)}
 @media(max-width:900px){.lesson,.res{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.worlds{grid-template-columns:minmax(0,1fr)}.world .in{min-height:380px}.flows{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -207,6 +215,7 @@ svg text{font-family:Montserrat,sans-serif}
 <header><div class="wrap">
   <a class="logo" href="#"><b>i</b>Инфомат</a>
   <nav><a href="#" id="nH">Басты бет</a><a href="#math" id="nM">Математика</a><a href="#info" id="nI">Информатика</a></nav>
+  <button class="mode" id="mode" aria-label="Күндізгі / түнгі режим" title="Күндізгі / түнгі режим"><span class="cl"></span><span class="st" style="left:12px;top:9px"></span><span class="st" style="left:22px;top:24px"></span><span class="st" style="left:30px;top:12px"></span><span class="kn"></span></button>
 </div></header>
 
 <main id="home">
@@ -480,6 +489,12 @@ function route(){
 window.addEventListener('hashchange',route);
 /* 3D tilt */
 $$('.world').forEach(w=>{const inr=$('.in',w);w.addEventListener('mousemove',e=>{const b=w.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;inr.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg)`});w.addEventListener('mouseleave',()=>inr.style.transform='')});
+const root=document.documentElement;const setMode=m=>{root.dataset.mode=m;store.set('mode',m)};setMode(store.get('mode')||'light');
+$('#mode').onclick=e=>{const next=root.dataset.mode==='dark'?'light':'dark';
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){setMode(next);return}
+ const x=e.clientX,y=e.clientY,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ const vt=document.startViewTransition(()=>setMode(next));
+ vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:750,easing:'cubic-bezier(.6,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});};
 const st=document.createElement('style');st.textContent='@keyframes flow{to{stroke-dashoffset:-40}}';document.head.appendChild(st);
 route();
 }
